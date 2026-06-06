@@ -1,1201 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vCard - Personal Portfolio</title>
-
-  <!--
-    - favicon
-  -->
+  <title>Yikang Peng | Academic Homepage</title>
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
   <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
-<body>
-
-  <!--
-    - #MAIN
-  -->
-
+<body class="light-editorial-theme">
   <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
     <aside class="sidebar" data-sidebar>
-
       <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Richard hanrick" width="80">
+        <figure class="avatar-box avatar-box-large">
+          <img src="./assets/images/yikang-peng.jpg" alt="Yikang Peng" width="96">
         </figure>
 
         <div class="info-content">
-          <h1 class="name" title="Richard hanrick">Richard hanrick</h1>
-
-          <p class="title">Web developer</p>
+          <h1 class="name" title="Yikang Peng">Yikang Peng</h1>
+          <p class="title">B.Eng. Candidate in Microelectronics Science and Technology</p>
+          <p class="affiliation">Sun Yat-sen University</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
           <span>Show Contacts</span>
-
           <ion-icon name="chevron-down"></ion-icon>
         </button>
-
       </div>
 
       <div class="sidebar-info_more">
-
         <div class="separator"></div>
 
         <ul class="contacts-list">
-
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="mail-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Email</p>
-
-              <a href="mailto:richard@example.com" class="contact-link">richard@example.com</a>
+              <a href="mailto:pengyk7@mail2.sysu.edu.cn" class="contact-link">pengyk7@mail2.sysu.edu.cn</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
+              <ion-icon name="call-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Phone</p>
-
-              <a href="tel:+12133522795" class="contact-link">+1 (213) 352-2795</a>
+              <a href="tel:+8618948732207" class="contact-link">+86 189-4873-2207</a>
             </div>
-
           </li>
 
           <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="school-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Education</p>
+              <p class="contact-link">B.Eng., Sun Yat-sen University</p>
+            </div>
+          </li>
 
+          <li class="contact-item">
             <div class="icon-box">
               <ion-icon name="calendar-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1982-06-23">June 23, 1982</time>
+              <p class="contact-title">Expected Graduation</p>
+              <time datetime="2027-06">June 2027</time>
             </div>
-
           </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Sacramento, California, USA</address>
-            </div>
-
-          </li>
-
         </ul>
 
         <div class="separator"></div>
 
         <ul class="social-list">
-
           <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
+            <a href="mailto:pengyk7@mail2.sysu.edu.cn" class="social-link" aria-label="Email">
+              <ion-icon name="mail-outline"></ion-icon>
             </a>
           </li>
-
           <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
+            <a href="https://linkedin.com/in/yikang-peng-a50925402" class="social-link" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
-
           <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
+            <a href="https://github.com/helalove0812-source" class="social-link" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
-
+          <li class="social-item">
+            <a href="./CV_YikangPeng_SYSU.pdf" class="social-link" target="_blank" rel="noreferrer" aria-label="Download CV">
+              <ion-icon name="document-text-outline"></ion-icon>
+            </a>
+          </li>
         </ul>
-
       </div>
-
     </aside>
 
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
     <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
       <nav class="navbar">
-
         <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
+          <li class="navbar-item"><a class="navbar-link active" href="#about">About</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#research">Research</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#projects">Projects</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#experience">Experience</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#outputs">Outputs</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#contact">Contact</a></li>
         </ul>
-
       </nav>
 
+      <article class="about active academic-homepage">
+        <section class="hero" id="about">
+          <div class="hero-text" data-reveal="hero-copy">
+            <div class="hero-copy">
+              <p class="section-tag">Academic Homepage</p>
+              <h2 class="h2 article-title">Yikang Peng</h2>
+              <p class="hero-lead">Undergraduate researcher working on wearable photonic sensing, integrated photonics, flexible polymer optical fibers, optical sensing mechanisms, and portable integrated optical sensing systems for human motion and healthcare monitoring.</p>
+              <p class="hero-summary">I am a Bachelor of Engineering candidate in Microelectronics Science and Technology at Sun Yat-sen University. My work combines photonic device design, fiber-based sensing, embedded readout systems, and intelligent signal processing to build practical optical sensing platforms for wearable and healthcare applications.</p>
+              <div class="hero-actions">
+                <a class="form-btn" href="./CV_YikangPeng_SYSU.pdf" target="_blank" rel="noreferrer">
+                  <ion-icon name="download-outline"></ion-icon>
+                  <span>Download CV</span>
+                </a>
+                <a class="form-btn secondary-btn" href="#contact">
+                  <ion-icon name="mail-outline"></ion-icon>
+                  <span>Contact</span>
+                </a>
+              </div>
+            </div>
+          </div>
 
+          <div class="content-card hero-card hero-panel" data-reveal="hero-panel">
+            <section class="hero-panel-section">
+              <p class="hero-panel-eyebrow">Academic Profile</p>
+              <div class="hero-panel-row">
+                <p class="hero-panel-label">School</p>
+                <p class="hero-panel-value">Sun Yat-sen University</p>
+              </div>
+              <div class="hero-panel-row">
+                <p class="hero-panel-label">Degree</p>
+                <p class="hero-panel-value">B.Eng. in Microelectronics Science and Technology</p>
+              </div>
+              <div class="hero-panel-row">
+                <p class="hero-panel-label">Expected Graduation</p>
+                <p class="hero-panel-value">June 2027</p>
+              </div>
+            </section>
 
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I'm Creative Director and UI/UX Designer from Sydney, Australia, working in web development and print media.
-            I enjoy
-            turning complex problems into simple, beautiful and intuitive designs.
-          </p>
-
-          <p>
-            My job is to build your website so that it is functional and user-friendly but at the same time attractive.
-            Moreover, I
-            add personal touch to your product and make sure that is eye-catching and easy to use. My aim is to bring
-            across your
-            message and identity in the most creative way. I created web design for many famous brand companies.
-          </p>
+            <section class="hero-panel-section">
+              <p class="hero-panel-eyebrow">Research Snapshot</p>
+              <div class="hero-panel-row">
+                <p class="hero-panel-label">Focus</p>
+                <p class="hero-panel-value">Wearable photonic sensing, integrated photonics, flexible and polymer optical fibers</p>
+              </div>
+              <div class="hero-panel-row">
+                <p class="hero-panel-label">Current Project</p>
+                <p class="hero-panel-value">Optical Strain Sensor Based on Dye-Doped Polymer Optical Fiber</p>
+              </div>
+              <div class="hero-panel-row">
+                <p class="hero-panel-label">Recent Outputs</p>
+                <p class="hero-panel-value">CLEO 2026, CLEO-PR 2026, ACP 2025</p>
+              </div>
+            </section>
+          </div>
         </section>
 
+        <section class="content-section" id="research">
+          <header class="section-header">
+            <p class="section-tag">Focus Areas</p>
+            <h3 class="h3 section-heading">Research Interests</h3>
+          </header>
 
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web design</h4>
-
-                <p class="service-item-text">
-                  The most modern and high-quality design made at a professional level.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web development</h4>
-
-                <p class="service-item-text">
-                  High-quality development of sites at the professional level.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Mobile apps</h4>
-
-                <p class="service-item-text">
-                  Professional development of applications for iOS and Android.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Photography</h4>
-
-                <p class="service-item-text">
-                  I make high-quality photos of any category at a professional level.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
+          <div class="research-grid">
+            <article class="research-card" data-reveal="card">
+              <h4 class="h4">Wearable Photonic Sensing</h4>
+              <p>Optical sensing platforms for human motion capture, healthcare monitoring, and wearable diagnostics.</p>
+            </article>
+            <article class="research-card" data-reveal="card">
+              <h4 class="h4">Integrated Photonics</h4>
+              <p>Active optical devices and integrated waveguide structures for compact and scalable photonic systems.</p>
+            </article>
+            <article class="research-card" data-reveal="card">
+              <h4 class="h4">Flexible and Polymer Optical Fibers</h4>
+              <p>Materials, fabrication strategies, and sensing mechanisms for lightweight, deformable fiber devices.</p>
+            </article>
+          </div>
         </section>
 
+        <section class="content-section" id="projects">
+          <header class="section-header">
+            <p class="section-tag">Selected Work</p>
+            <h3 class="h3 section-heading">Selected Projects</h3>
+          </header>
 
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Daniel lewis</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
+          <div class="project-grid">
+            <article class="project-card" data-reveal="card">
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <p class="project-meta">Dec 2025 - Present</p>
+                  <p class="project-role">Project Leader</p>
                 </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-2.png" alt="Jessica miller" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Jessica miller</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
+                <h4 class="h4">Optical Strain Sensor Based on Dye-Doped Polymer Optical Fiber</h4>
+                <p class="project-advisor">Advisor: Prof. Qingming Chen, Sun Yat-sen University</p>
+                <p>Investigated dye-doped polymer optical fiber sensors for wearable photonic sensing, focusing on strain-induced optical loss modulation based on the Beer-Lambert law and optimizing NOA85-based fiber fabrication, doping concentration, and wavelength-dependent sensing behavior.</p>
+                <p>Led polymer fiber fabrication, optical system setup, and strain and bending characterization, and implemented portable readout systems using photodetectors and microcontrollers.</p>
+                <p>Achieved high strain sensitivity (~23.46 dB/ϵ) with improved linearity, demonstrated a finger-bending monitoring prototype, and extended the work toward neural-network-driven finger kinematics and robotic hand control.</p>
+                <div class="button-row">
+                  <a class="inline-link" href="./assets/documents/cleo-2026-strain-sensor.pdf" target="_blank" rel="noreferrer">CLEO 2026</a>
+                  <a class="inline-link" href="./assets/documents/cleo-pr-2026-finger-bending-sensor.pdf" target="_blank" rel="noreferrer">CLEO-PR 2026</a>
                 </div>
-
               </div>
-            </li>
+            </article>
 
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-3.png" alt="Emily evans" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Emily evans</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
+            <article class="project-card" data-reveal="card">
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <p class="project-meta">Mar 2026 - Present</p>
+                  <p class="project-role">Independent Developer</p>
                 </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Henry william" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Henry william</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
+                <h4 class="h4">BJT Test System with a Test-Dedicated Agent</h4>
+                <p>Built an automated testing system for bipolar junction transistors that combines rule-based planning, optional LLM assistance, simulation workflows, and guarded hardware execution.</p>
+                <p>Designed and implemented BJTagent with natural-language test planning and revision, result interpretation, user device-library management, and both Web and CLI interfaces.</p>
+                <p>The system improves testing efficiency and safety through local safety constraints, runtime abort protection, and regression-driven evaluation.</p>
+                <p class="stack-note">Stack: Python, React, Vite, automation workflows, LLM-assisted testing</p>
+                <div class="button-row">
+                  <a class="inline-link" href="https://github.com/helalove0812-source/bjt-copilot-agent" target="_blank" rel="noreferrer">GitHub</a>
                 </div>
-
               </div>
-            </li>
+            </article>
 
-          </ul>
-
+            <article class="project-card" data-reveal="card">
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <p class="project-meta">Dec 2024 - Dec 2025</p>
+                  <p class="project-role">Core Member</p>
+                </div>
+                <h4 class="h4">Design of Active Devices for On-Chip Integrated Optical Waveguides</h4>
+                <p class="project-advisor">Advisor: Prof. Qingming Chen, Sun Yat-sen University</p>
+                <p>Investigated active devices for on-chip integrated optical waveguides and participated in related optical device research and characterization.</p>
+                <p>Contributed to device fabrication, optical testing, data analysis, and conference paper preparation, helping establish the experimental and analytical foundation for subsequent research progress.</p>
+                <p>Collaborated in team research leading to a publication accepted at ACP 2025.</p>
+                <div class="button-row">
+                  <a class="inline-link" href="./assets/documents/acp-2025-strain-sensor.pdf" target="_blank" rel="noreferrer">ACP 2025</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
 
+        <section class="content-section" id="experience">
+          <header class="section-header">
+            <p class="section-tag">Background</p>
+            <h3 class="h3 section-heading">Education &amp; Experience</h3>
+          </header>
 
-        <!--
-          - testimonials modal
-        -->
+          <div class="section-grid">
+            <section class="timeline-block" data-reveal="card">
+              <div class="title-wrapper">
+                <div class="icon-box">
+                  <ion-icon name="school-outline"></ion-icon>
+                </div>
+                <h4 class="h3">Education</h4>
+              </div>
+              <ol class="timeline-list">
+                <li class="timeline-item">
+                  <h5 class="h4 timeline-item-title">Bachelor of Engineering in Microelectronics Science and Technology</h5>
+                  <span>Sun Yat-sen University · Sept 2023 - June 2027</span>
+                  <p class="timeline-text">GPA: 3.7 / 4.0. Relevant coursework includes Optoelectronic Devices, Semiconductor Physics, Solid-State Physics, Signals and Systems, Analog and Digital Circuits, IC Design, Microfabrication, and Embedded System Design.</p>
+                </li>
+              </ol>
+            </section>
 
-        <div class="modal-container" data-modal-container>
+            <section class="timeline-block" data-reveal="card">
+              <div class="title-wrapper">
+                <div class="icon-box">
+                  <ion-icon name="flask-outline"></ion-icon>
+                </div>
+                <h4 class="h3">Research &amp; Project Experience</h4>
+              </div>
+              <ol class="timeline-list">
+                <li class="timeline-item">
+                  <h5 class="h4 timeline-item-title">Project Leader, Optical Strain Sensor Based on Dye-Doped Polymer Optical Fiber</h5>
+                  <span>Sun Yat-sen University · Dec 2025 - Present</span>
+                  <p class="timeline-text">Led polymer fiber fabrication, optical system setup, wearable sensing experiments, and portable readout implementation for photonic strain sensing.</p>
+                </li>
+                <li class="timeline-item">
+                  <h5 class="h4 timeline-item-title">Independent Developer, BJT Test System with a Test-Dedicated Agent</h5>
+                  <span>Personal Project · Mar 2026 - Present</span>
+                  <p class="timeline-text">Built a full-stack BJT automated testing platform with natural-language planning, simulation and hardware execution flows, and regression-backed safety controls.</p>
+                </li>
+                <li class="timeline-item">
+                  <h5 class="h4 timeline-item-title">Core Member, Design of Active Devices for On-Chip Integrated Optical Waveguides</h5>
+                  <span>Sun Yat-sen University · Dec 2024 - Dec 2025</span>
+                  <p class="timeline-text">Contributed to optical device fabrication, testing, analysis, and conference writing for integrated waveguide active device research.</p>
+                </li>
+              </ol>
+            </section>
+          </div>
 
-          <div class="overlay" data-overlay></div>
+          <div class="section-grid section-grid-bottom">
+            <section class="content-card compact-card static-card">
+              <h4 class="h3">Honors &amp; Awards</h4>
+              <p>Guangdong Provincial Third Prize, 9th National College Student Integrated Circuit Innovation and Entrepreneurship Competition (CICC), 2025.</p>
+            </section>
 
-          <section class="testimonials-modal">
+            <section class="content-card compact-card static-card">
+              <h4 class="h3">Skills</h4>
+              <div class="skills-grid">
+                <div>
+                  <p class="skill-label">Programming</p>
+                  <p>Python, C, MATLAB, Verilog HDL</p>
+                </div>
+                <div>
+                  <p class="skill-label">Tools</p>
+                  <p>Cadence Virtuoso, Arduino, Origin, Multisim</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
 
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
+        <section class="content-section" id="outputs">
+          <header class="section-header">
+            <p class="section-tag">Publications</p>
+            <h3 class="h3 section-heading">Publications &amp; Presentations</h3>
+          </header>
 
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
+          <ol class="outputs-list">
+            <li class="output-item" data-reveal="card">
+              <div>
+                <strong>CLEO 2026 (Accepted Poster)</strong>
+                <p>Yikang Peng, Xiaoshi Li, Ke Meng, Jiayi Fang, Jianting Wang, Xi Liu, Qingming Chen*, “A Dye-doped Polymer Fiber Based Strain Sensor.”</p>
+              </div>
+              <a class="inline-link" href="./assets/documents/cleo-2026-strain-sensor.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+            </li>
+            <li class="output-item" data-reveal="card">
+              <div>
+                <strong>CLEO-PR 2026 (Accepted Poster)</strong>
+                <p>Xiaoshi Li, Jiayi Fang, Yikang Peng, Qingming Chen*, “Portable Dye-Doped Polymer Optical Fiber Sensor for Wearable Finger Bending Detection.”</p>
+              </div>
+              <a class="inline-link" href="./assets/documents/cleo-pr-2026-finger-bending-sensor.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+            </li>
+            <li class="output-item" data-reveal="card">
+              <div>
+                <strong>ACP 2025 (Published Poster)</strong>
+                <p>Yufei Ma, Xiaoshi Li, Yongzheng Liang, Yikang Peng, Boran Xie, Qingming Chen*, “A Dye-doped Polymer Fiber Based Strain Sensor.”</p>
+              </div>
+              <a class="inline-link" href="./assets/documents/acp-2025-strain-sensor.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+            </li>
+            <li class="output-item output-item-text-only" data-reveal="card">
+              <div>
+                <strong>Manuscript in Preparation</strong>
+                <p>Neural network-driven wearable polymer optical fiber sensors for continuous finger kinematics and robotic hand control, in preparation for submission to the Journal of Lightwave Technology.</p>
+              </div>
+            </li>
+          </ol>
+
+          <section class="outputs-gallery" aria-labelledby="poster-gallery-title">
+            <div class="section-header">
+              <p class="section-tag">Posters</p>
+              <h4 class="h3 section-heading" id="poster-gallery-title">Poster Gallery</h4>
+            </div>
+
+            <div class="poster-grid">
+              <figure class="poster-card" data-reveal="card">
+                <img src="./assets/images/cleo-2026-poster.png" alt="CLEO 2026 Poster" loading="lazy">
+                <figcaption>CLEO 2026 Poster</figcaption>
               </figure>
 
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
+              <figure class="poster-card" data-reveal="card">
+                <img src="./assets/images/poster-acp-2025.jpg" alt="ACP 2025 Poster" loading="lazy">
+                <figcaption>ACP 2025 Poster</figcaption>
+              </figure>
+
+              <figure class="poster-card" data-reveal="card">
+                <img src="./assets/images/poster-overview.png" alt="Research Overview Poster" loading="lazy">
+                <figcaption>Research Overview Poster</figcaption>
+              </figure>
             </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
           </section>
-
-        </div>
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-6-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
         </section>
 
-      </article>
+        <section class="content-section" id="contact">
+          <header class="section-header">
+            <p class="section-tag">Get in Touch</p>
+            <h3 class="h3 section-heading">Contact</h3>
+          </header>
 
+          <div class="contact-grid">
+            <section class="contact-card compact-card" data-reveal="card">
+              <h4 class="h3">Contact Information</h4>
+              <ul class="contact-list-inline">
+                <li><strong>Email:</strong> <a href="mailto:pengyk7@mail2.sysu.edu.cn">pengyk7@mail2.sysu.edu.cn</a></li>
+                <li><strong>Phone:</strong> <a href="tel:+8618948732207">+86 189-4873-2207</a></li>
+                <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/yikang-peng-a50925402" target="_blank" rel="noreferrer">linkedin.com/in/yikang-peng-a50925402</a></li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/helalove0812-source" target="_blank" rel="noreferrer">github.com/helalove0812-source</a></li>
+              </ul>
+            </section>
 
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
+            <section class="contact-card compact-card" data-reveal="card">
+              <h4 class="h3">Open To</h4>
+              <p>I am interested in research collaboration, graduate study opportunities, and interdisciplinary work at the intersection of photonics, sensing, and intelligent systems.</p>
+              <div class="button-row">
+                <a class="inline-link" href="./CV_YikangPeng_SYSU.pdf" target="_blank" rel="noreferrer">Download CV</a>
+                <a class="inline-link" href="mailto:pengyk7@mail2.sysu.edu.cn">Send Email</a>
+              </div>
+            </section>
           </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">University school of the arts</h4>
-
-              <span>2007 — 2008</span>
-
-              <p class="timeline-text">
-                Nemo enims ipsam voluptatem, blanditiis praesentium voluptum delenit atque corrupti, quos dolores et
-                quas molestias
-                exceptur.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">New york academy of art</h4>
-
-              <span>2006 — 2007</span>
-
-              <p class="timeline-text">
-                Ratione voluptatem sequi nesciunt, facere quisquams facere menda ossimus, omnis voluptas assumenda est
-                omnis..
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">High school of art and design</h4>
-
-              <span>2002 — 2004</span>
-
-              <p class="timeline-text">
-                Duis aute irure dolor in reprehenderit in voluptate, quila voluptas mag odit aut fugit, sed consequuntur
-                magni dolores
-                eos.
-              </p>
-
-            </li>
-
-          </ol>
-
         </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Creative director</h4>
-
-              <span>2015 — Present</span>
-
-              <p class="timeline-text">
-                Nemo enim ipsam voluptatem blanditiis praesentium voluptum delenit atque corrupti, quos dolores et qvuas
-                molestias
-                exceptur.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Art director</h4>
-
-              <span>2013 — 2015</span>
-
-              <p class="timeline-text">
-                Nemo enims ipsam voluptatem, blanditiis praesentium voluptum delenit atque corrupti, quos dolores et
-                quas molestias
-                exceptur.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Web designer</h4>
-
-              <span>2010 — 2013</span>
-
-              <p class="timeline-text">
-                Nemo enims ipsam voluptatem, blanditiis praesentium voluptum delenit atque corrupti, quos dolores et
-                quas molestias
-                exceptur.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Web design</h5>
-                <data value="80">80%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Graphic design</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Branding</h5>
-                <data value="90">90%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">WordPress</h5>
-                <data value="50">50%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
       </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Applications</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Applications</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-1.jpg" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Finance</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Orizon</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.jpg" alt="fundo" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Fundo</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-4.png" alt="brawlhalla" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Brawlhalla</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="dsm." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">DSM.</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">MetaSpark</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="summary" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Summary</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-8.jpg" alt="task manager" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Task Manager</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Arrival</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #BLOG
-      -->
-
-      <article class="blog" data-page="blog">
-
-        <header>
-          <h2 class="h2 article-title">Blog</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-1.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design conferences in 2022</h3>
-
-                  <p class="blog-text">
-                    Veritatis et quasi architecto beatae vitae dicta sunt, explicabo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Best fonts every designer</h3>
-
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #80</h3>
-
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">UI interactions of the week</h3>
-
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="The forgotten art of spacing" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The forgotten art of spacing</h3>
-
-                  <p class="blog-text">
-                    Maxime placeat, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #79</h3>
-
-                  <p class="blog-text">
-                    Optio cumque nihil impedit uo minus quod maxime placeat, velit esse cillum.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199666.5651251294!2d-121.58334177520186!3d38.56165006739519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ac672b28397f9%3A0x921f6aaa74197fdb!2sSacramento%2C%20CA%2C%20USA!5e0!3m2!1sen!2sbd!4v1647608789441!5m2!1sen!2sbd"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
     </div>
-
   </main>
 
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
   <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
 </body>
-
 </html>
