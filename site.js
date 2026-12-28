@@ -364,13 +364,15 @@ const research = {
   },
   sensing: {
     en: [
+      'At Sun Yat-sen University, I led a provincial-level undergraduate innovation project on wearable optical fiber sensors under the supervision of Prof. Qingming Chen. The project earned an “Excellent” rating.',
       'A finger bends, stretching a short section of dye-doped polymer fiber. The longer optical path lets the dye absorb more light. Measuring the transmitted light gives us a way to estimate the bend angle.',
-      'At Sun Yat-sen University, I led the sensor project with Prof. Qingming Chen. Our strain sensor reached 23.46 dB per unit strain. In a portable system, we measured angles from 0° to 30° using a light sensor and a microcontroller.',
+      'Our sensor achieved a sensitivity of 23.46 dB per unit strain. Using a light sensor and a microcontroller, we built a portable system that measured finger bending angles from 0° to 30°.',
       'For FOSGlove, I built a five-channel readout and trained a neural network to estimate finger joint angles. Those estimates drive a robotic hand.'
     ],
     zh: [
+      '在中山大学陈庆明副教授的指导下，我担任省级大创项目负责人，带领团队研发可穿戴光纤传感器。项目获评“优秀”。',
       '弯曲手指会拉伸一小段掺有染料的聚合物光纤。光在纤维中经过的路径越长，染料吸收的光就越多。通过测量透射光强，我们可以估计手指弯曲的角度。',
-      '在中山大学陈庆明副教授指导下，我负责光纤传感器项目，器件的应变灵敏度达到 23.46 dB/ε。我们还用光传感器和微控制器搭建便携系统，测量了 0° 到 30° 的手指弯曲角度。',
+      '传感器的应变灵敏度达到 23.46 dB/ε。我们还用光传感器和微控制器搭建了便携系统，测量了 0° 到 30° 的手指弯曲角度。',
       '在 FOSGlove 项目中，我搭建了五通道读出系统，训练神经网络从光强信号中估计各关节的角度，再驱动机械手复现动作。'
     ],
     links: [['#publications','Papers','相关论文'],['files/fosglove.mp4','HD video (MP4)','高清实拍 (MP4)'],['files/fosglove-poster.webp','Project poster (中文)','项目海报'],['https://mst.sysu.edu.cn/article/1368','SYSU feature','学院报道']]
