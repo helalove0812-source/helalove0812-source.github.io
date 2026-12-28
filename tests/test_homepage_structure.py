@@ -100,8 +100,8 @@ def test_honors_list_scholarships_and_competitions_individually():
     section = html.split('id="honors"', 1)[1].split("</section>", 1)[0]
     awards = section.split("<li>")[1:]
     for year, name in (
-        ("2025–2026", "中山大学优秀学生奖学金"),
-        ("2025–2026", "中山大学专项奖学金"),
+        ("2026", "中山大学优秀学生奖学金"),
+        ("2026", "中山大学专项奖学金"),
         ("2026", "明石杯"),
         ("2026", "第十届全国大学生集成电路"),
         ("2025", "第九届全国大学生集成电路"),
