@@ -360,7 +360,7 @@ const research = {
       '实际器件只能以有限的精度调节相位。我把纯相位调制和有限分辨率这两项约束纳入训练，观察有噪声时网络深度与正则化对收敛的影响。',
       '在光纤传播模型中，我还考察了群速度色散引起的脉冲展宽，以及克尔效应引起的非线性相移。'
     ],
-    links: [['https://www.jwma-lab.com/','MacroPhotonic Lab','宏观光子实验室官网'],['#experience','Research experience','科研经历'],['assets/research/optical-network.mp4','Full-size animation','高清动画']]
+    links: [['https://www.jwma-lab.com/','MacroPhotonic Lab','宏观光子实验室官网'],['#research-experience','Research experience','研究经历'],['assets/research/optical-network.mp4','Full-size animation','高清动画']]
   },
   sensing: {
     en: [
@@ -384,7 +384,7 @@ const research = {
       '我在中山大学参与的第一个研究项目是片上集成光波导有源器件。在陈庆明副教授的课题组，我参与了器件制备、光学测试和实验数据分析。',
       '这段经历让我开始关注制备工艺与测量信号之间的关系。后来研究柔性光纤时，我也沿用了这种思路，考察纤维几何尺寸和染料浓度如何影响探测器接收到的光强。'
     ],
-    links: [['https://mst.sysu.edu.cn/node/441','Research group at SYSU','导师主页'],['#experience','Research experience','科研经历'],['assets/research/integrated-photonics.mp4','Full-size animation','高清动画']]
+    links: [['https://mst.sysu.edu.cn/node/441','Research group at SYSU','导师主页'],['#research-experience','Research experience','研究经历'],['assets/research/integrated-photonics.mp4','Full-size animation','高清动画']]
   }
 };
 

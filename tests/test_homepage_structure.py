@@ -62,9 +62,30 @@ def test_homepage_keeps_previous_bookmarks():
         assert html.count(f'id="{key}"') == 1
 
 
+def test_experience_separates_education_and_research():
+    html = read_homepage()
+    experience = html.split('id="experience"', 1)[1].split('id="honors"', 1)[0]
+    education, research = experience.split('id="research-experience"', 1)
+    assert 'href="#experience"' in html
+    assert 'id="education"' in education
+    assert 'data-zh="教育经历">Education</h3>' in education
+    assert 'data-zh="研究经历">Research Experience</h3>' in research
+    assert education.count("<article>") == 2
+    assert education.index("The Chinese University of Hong Kong") < education.index("Sun Yat-sen University")
+    for text in (
+        "香港中文大学", "assets/preview/cuhk.webp", "Sep 2027 – Jun 2028",
+        "MSc in Physics", "物理学理学硕士", "预计入学", "Incoming",
+        "Sun Yat-sen University", "assets/preview/sysu.webp", "Sep 2023",
+        "B.Eng. in Microelectronics Science and Engineering", "Expected June 2027",
+        "微电子科学与工程", "预计 2027 年 6 月毕业",
+    ):
+        assert text in education
+    assert "'#research-experience'" in (ROOT / "site.js").read_text(encoding="utf-8")
+
+
 def test_research_experience_lists_only_two_groups():
     html = read_homepage()
-    section = html.split('id="experience"', 1)[1].split("</section>", 1)[0]
+    section = html.split('id="research-experience"', 1)[1].split("</section>", 1)[0]
     assert section.count("<article>") == 2
     for text in (
         "Prof. Jingwen Ma", "Prof. Qingming Chen", "https://www.jwma-lab.com/",
