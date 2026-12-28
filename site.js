@@ -3,6 +3,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const zh = () => root.lang === 'zh-CN';
 const translate = (english, chinese) => zh() ? chinese : english;
 const storeSetting = (key, value) => {
@@ -34,20 +35,34 @@ function drawField() {
       <stop offset="1" stop-color="#c3e7ff" stop-opacity="0"/>
     </radialGradient>
   </defs>`];
-  function strand(count, color, width, opacity, curve) {
-    parts.push('<g fill="none" stroke="url(#'+ color +')" stroke-width="'+ width +'">');
+  // Trace two existing fibers. The short strokes share a leading edge and
+  // fade into the longer tail, even when the wave field changes aspect ratio.
+  function pulse(d) {
+    return `<g class="pulse" display="none" fill="none" stroke-linecap="round">
+      <path d="${d}" pathLength="1000" style="--tail:76px" stroke="currentColor" stroke-width="2.1" stroke-opacity=".35"/>
+      <path d="${d}" pathLength="1000" style="--tail:38px" stroke="currentColor" stroke-width="3" stroke-opacity=".58"/>
+      <path d="${d}" pathLength="1000" style="--tail:17px" stroke="white" stroke-width="1.6" stroke-opacity=".9"/>
+      <path d="${d}" pathLength="1000" style="--tail:1px" stroke="currentColor" stroke-width="8" stroke-opacity=".26"/>
+      <path d="${d}" pathLength="1000" style="--tail:1px" stroke="white" stroke-width="4.2"/>
+    </g>`;
+  }
+  function strand(count, color, width, opacity, curve, litIndex) {
+    const layer = litIndex === undefined ? 'ribbon' : 'fiber';
+    parts.push(`<g class="${layer}" fill="none" stroke="url(#${color})" stroke-width="${width}">`);
+    let trace = '';
     for (let i=0; i<count; i++) {
       const u = i/(count-1);
       const d = curve(u).map(n => typeof n==='number' ? n.toFixed(2) : n).join(' ');
       const alpha = opacity*(.45+.55*Math.sin(u*Math.PI));
       parts.push('<path opacity="'+alpha.toFixed(2)+'" d="'+d+'"/>');
+      if (i === litIndex) trace = pulse(d);
     }
-    parts.push('</g>');
+    parts.push('</g>', trace);
   }
   strand(35, 'ice', .85, .27, t=>[
     'M',-20,398+103*t,'C',242,477-94*t,267,431-242*t,431,311-97*t,
     'S',630,498+135*t,818,327+11*t,'S',998,3+284*t,1135,74+235*t
-  ]);
+  ], 13);
   strand(44, 'beam', 1.05, .5, t=>[
     'M',-20,442+66*t,'C',161,481+56*t,255,427-147*t,404+40*t,284+108*t,
     'S',593,257-264*t,749+50*t,329-78*t,'S',980,46+180*t,1120,81+204*t
@@ -59,7 +74,7 @@ function drawField() {
   strand(22, 'beam', .9, .29, t=>[
     'M',-2,361+93*t,'C',250,483-65*t,363,412+50*t,520,268+126*t,
     'S',768,16-72*t,883,159-81*t,'S',1010,466-128*t,1190,361-174*t
-  ]);
+  ], 17);
   strand(9, 'beam', .72, .34, t=>[
     'M',0,530,'C',260,336-197*t,368,525+65*t,510+46*t,352,
     'S',835,-60+120*t,1080,156+126*t
@@ -80,8 +95,32 @@ function drawField() {
 }
 drawField();
 
+// The page is readable without JS. Only start an entrance when an item
+// reaches the viewport, and keep it still on subsequent visits.
+function observeMotion() {
+  if (!motion.matches || !('IntersectionObserver' in window)) return;
+  const hero = $('#about');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const element = entry.target;
+      if (element === hero) {
+        hero.classList.toggle('lit', entry.isIntersecting);
+      } else if (entry.isIntersecting) {
+        observer.unobserve(element);
+        if (entry.boundingClientRect.top > 0 && !element.matches(':target, :focus-within')) {
+          element.classList.add('arrived');
+        }
+      }
+    }
+  });
+  observer.observe(hero);
+  $$('.topic, .paper, .timeline article, .honors li').forEach(el => observer.observe(el));
+}
+observeMotion();
+
 const nav = $('#nav');
 const menu = $('#menu');
+const compactNav = matchMedia('(max-width:940px)');
 const items = $$('#nav a');
 const anchors = items.map(a => $(a.hash));
 const setMenu = open => {
@@ -101,6 +140,13 @@ document.addEventListener('keydown', event => {
 document.addEventListener('focusin', e=>{
   if(!e.target.closest('.bar')) setMenu(false);
 });
+function alignMarker() {
+  if (compactNav.matches) return;
+  const active = nav.querySelector('[aria-current]');
+  if (!active || !active.offsetWidth) return;
+  nav.style.setProperty('--marker-x', active.offsetLeft + 'px');
+  nav.style.setProperty('--marker-width', active.offsetWidth + 'px');
+}
 function highlight() {
   let current = 0;
   const threshold = $('.masthead').offsetHeight + Math.min(155, innerHeight * .18);
@@ -108,10 +154,12 @@ function highlight() {
     if(section.getBoundingClientRect().top <= threshold) current = index;
   });
   if(scrollY + innerHeight >= root.scrollHeight-3) current = anchors.length-1;
+  if (items[current].hasAttribute('aria-current')) return;
   items.forEach((a,index)=>{
     if(index === current) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   });
+  alignMarker();
 }
 let pending = false;
 function schedule() {
@@ -121,8 +169,14 @@ function schedule() {
 }
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
-addEventListener('load',highlight);
-window.matchMedia('(max-width:940px)').addEventListener('change',()=>setMenu(false));
+addEventListener('load', () => { highlight(); alignMarker(); });
+if ('ResizeObserver' in window) {
+  const markerObserver = new ResizeObserver(alignMarker);
+  markerObserver.observe(nav);
+} else {
+  addEventListener('resize', alignMarker);
+}
+compactNav.addEventListener('change',()=>setMenu(false));
 
 const languageItems = $$('[data-zh]').map(el=>[el,el.textContent]);
 const labels = $$('[data-label]').map(el=>[el,el.getAttribute('aria-label')]);
@@ -133,6 +187,7 @@ function updateLanguage(){
   alternatives.forEach(([el,en])=> el.alt=translate(en,el.dataset.alt));
   document.title=translate('Yikang Peng 彭怡康 | Photonics Research','彭怡康 Yikang Peng | 学术主页');
   highlight();
+  alignMarker();
 }
 function updateTheme() {
   const dark = root.dataset.theme==='dark';
@@ -148,10 +203,14 @@ $('#lang').onclick = () => {
   updateLanguage();
   if (active!==items[0]) scrollBy({top:section.getBoundingClientRect().top-start,behavior:'instant'});
 };
-$('#theme').onclick = () => {
+function toggleTheme() {
   root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
   storeSetting('theme',root.dataset.theme);
   updateTheme();
+}
+$('#theme').onclick = () => {
+  if (motion.matches && document.startViewTransition) document.startViewTransition(toggleTheme);
+  else toggleTheme();
 };
 updateLanguage();
 updateTheme();
@@ -166,7 +225,7 @@ function showReader(title,media=false) {
   $('.dismiss').focus({preventScroll:true});
 }
 $('.dismiss').onclick = ()=>reader.close();
-reader.addEventListener('close', ()=>body.replaceChildren());
+// Keep the content through the exit fade. Each opener replaces it before showModal().
 reader.addEventListener('click',e=>{
   if(e.target!==reader) return;
   const b=reader.getBoundingClientRect();
