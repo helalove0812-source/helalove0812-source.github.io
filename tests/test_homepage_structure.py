@@ -38,89 +38,85 @@ def test_homepage_removes_template_portfolio_content():
 
 def test_homepage_includes_yikang_peng_content():
     html = read_homepage()
-
-    required_strings = (
-        "Yikang Peng",
-        "Research Interests",
-        "Optical Strain Sensor Based on Dye-Doped Polymer Optical Fiber",
-        "BJT Test System with a Test-Dedicated Agent",
-        "Design of Active Devices for On-Chip Integrated Optical Waveguides",
-        "pengyk7@mail2.sysu.edu.cn",
-    )
-
-    for text in required_strings:
+    for text in (
+        "Yikang Peng", "彭怡康", "Research Interests",
+        "Optical Neural Networks", "Wearable Photonic Sensing",
+        "Integrated Photonics", "pengyk7@mail2.sysu.edu.cn",
+    ):
         assert text in html
 
 
-def test_homepage_includes_github_profile_links():
+def test_profile_links_and_cv():
     html = read_homepage()
-
-    required_strings = (
-        "https://github.com/helalove0812-source",
-        'aria-label="GitHub"',
-        "<strong>GitHub:</strong>",
-        "github.com/helalove0812-source",
-    )
-
-    for text in required_strings:
-        assert text in html
+    assert 'href="https://github.com/helalove0812-source"' in html
+    assert 'href="mailto:pengyk7@mail2.sysu.edu.cn"' in html
+    assert 'href="files/yikang-peng-cv.pdf"' in html
+    assert (ROOT / "CV_YikangPeng_SYSU.pdf").read_bytes() == (
+        ROOT / "files" / "yikang-peng-cv.pdf"
+    ).read_bytes()
 
 
-def test_homepage_includes_editorial_hero_panel_content():
+def test_homepage_keeps_previous_bookmarks():
     html = read_homepage()
-
-    required_strings = (
-        "Academic Profile",
-        "Research Snapshot",
-        "School",
-        "Degree",
-        "Expected Graduation",
-        "Current Project",
-        "Recent Outputs",
-        "CLEO 2026, CLEO-PR 2026, ACP 2025",
-    )
-
-    for text in required_strings:
-        assert text in html
+    for key in ("projects", "outputs", "contact", "poster-gallery-title"):
+        assert html.count(f'id="{key}"') == 1
 
 
-def test_homepage_includes_outputs_poster_gallery():
+def test_research_experience_lists_only_two_groups():
     html = read_homepage()
-
-    required_strings = (
-        "Poster Gallery",
-        "CLEO 2026 Poster",
-        "ACP 2025 Poster",
-        "Research Overview Poster",
-        "./assets/images/cleo-2026-poster.png",
-        "./assets/images/poster-acp-2025.jpg",
-        "./assets/images/poster-overview.png",
-    )
-
-    for text in required_strings:
-        assert text in html
+    section = html.split('id="experience"', 1)[1].split("</section>", 1)[0]
+    assert section.count("<article>") == 2
+    for text in (
+        "Prof. Jingwen Ma", "Prof. Qingming Chen", "https://www.jwma-lab.com/",
+        "assets/sysu.png", "assets/sustech.png",
+    ):
+        assert text in section
+    assert "BJTagent" not in section
 
 
-def test_bjt_project_uses_stack_text_instead_of_tag_list():
+def test_honors_list_scholarships_and_competitions_individually():
     html = read_homepage()
+    section = html.split('id="honors"', 1)[1].split("</section>", 1)[0]
+    awards = section.split("<li>")[1:]
+    for year, name in (
+        ("2025–2026", "中山大学优秀学生奖学金"),
+        ("2025–2026", "中山大学专项奖学金"),
+        ("2026", "明石杯"),
+        ("2026", "第十届全国大学生集成电路"),
+        ("2025", "第九届全国大学生集成电路"),
+    ):
+        assert any(f">{year}</span>" in row and name in row for row in awards)
 
-    assert "Stack: Python, React, Vite, automation workflows, LLM-assisted testing" in html
-    assert '<ul class="tag-list">' not in html
 
-
-def test_homepage_includes_motion_reveal_hooks():
+def test_papers_and_posters():
     html = read_homepage()
+    js = (ROOT / "site.js").read_text(encoding="utf-8")
+    bib = (ROOT / "files/yikang-peng.bib").read_text(encoding="utf-8")
+    for paper, doi in (
+        ("cleo-2026", "10.1364/CLEO_AT.2026.JW1.92"),
+        ("cleo-pr-2026", "10.1109/CLEO-PR70283.2026.11765722"),
+        ("acp-2025", "10.1109/ACP66871.2025.11350589"),
+    ):
+        assert f'href="files/{paper}.pdf"' in html
+        assert f'https://doi.org/{doi}' in html
+        assert doi in bib and doi in js
+    for name in ("cleo-2026", "acp-2025", "fosglove"):
+        poster = f"files/{name}-poster.webp"
+        assert poster in html or poster in js
+        assert (ROOT / poster).is_file()
 
-    required_strings = (
-        'class="hero-text" data-reveal="hero-copy"',
-        'class="content-card hero-card hero-panel" data-reveal="hero-panel"',
-        'class="research-card" data-reveal="card"',
-        'class="project-card" data-reveal="card"',
-        'class="timeline-block" data-reveal="card"',
-        'class="output-item" data-reveal="card"',
-        'class="poster-card" data-reveal="card"',
-        'class="contact-card compact-card" data-reveal="card"',
-    )
 
-    for text in required_strings:
-        assert text in html
+def test_static_site_references_resolve():
+    import re
+
+    html = read_homepage()
+    css = (ROOT / "style.css").read_text(encoding="utf-8")
+    links = re.findall(r'(?:href|src)="([^"]+)"', html)
+    links.extend(re.findall(r'url\("([^"]+)"\)', css))
+    assert 'href="style.css"' in html
+    assert 'src="site.js"' in html
+    for url in links:
+        if url.startswith("#"):
+            assert f'id="{url[1:]}"' in html
+        elif not url.startswith(("https:", "mailto:")):
+            assert (ROOT / url).is_file(), url
