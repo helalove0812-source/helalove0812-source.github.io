@@ -94,9 +94,24 @@
             <p data-zh="模拟光在衍射层间的传播，在器件分辨率和调制方式的限制下训练网络。">Modeling diffraction and training optical networks within hardware limits.</p>
           </article>
           <article class="topic">
-            <div class="art"><img src="assets/research/wearable-sensing.webp" width="1152" height="524" alt=""></div>
-            <h3><button data-topic="sensing" aria-haspopup="dialog"><span data-zh="可穿戴光子传感">Wearable Photonic Sensing</span><svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="art">
+              <img src="assets/research/wearable-sensing.webp" width="1152" height="524" alt="">
+              <span class="demo-tag" id="demo-label">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 1.9a.9.9 0 0 1 1.35-.78l7.1 4.1a.9.9 0 0 1 0 1.56l-7.1 4.1A.9.9 0 0 1 2 10.1z"/></svg>
+                <span data-zh="观看演示">Watch demo</span><time datetime="PT6.48S">0:06</time>
+              </span>
+            </div>
+            <h3><button data-topic="sensing" aria-haspopup="dialog" aria-describedby="demo-label"><span data-zh="可穿戴光子传感">Wearable Photonic Sensing</span><svg class="icon"><use href="#i-plus"/></svg></button></h3>
             <p data-zh="利用柔性聚合物光纤测量手指弯曲角度，驱动机械手复现动作。">Using flexible optical fibers to measure finger motion and control a robotic hand.</p>
+            <template>
+              <figure class="demo">
+                <video src="files/fosglove.mp4" poster="assets/research/fosglove.webp" width="1600" height="884" controls muted playsinline preload="metadata" aria-labelledby="demo-caption"></video>
+                <figcaption id="demo-caption">
+                  <span class="en">The robotic hand on the right mirrors gestures captured by FOSGlove at the top left.</span>
+                  <span class="zh">左上方的 FOSGlove 光纤手套捕捉手势，右下方的机械手复现动作。</span>
+                </figcaption>
+              </figure>
+            </template>
           </article>
           <article class="topic">
             <div class="art"><img src="assets/research/integrated-photonics.webp" width="1152" height="524" alt=""></div>

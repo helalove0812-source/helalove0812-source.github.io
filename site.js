@@ -225,6 +225,9 @@ function showReader(title,media=false) {
   $('.dismiss').focus({preventScroll:true});
 }
 $('.dismiss').onclick = ()=>reader.close();
+reader.addEventListener('close', () => {
+  if (!reader.open) body.querySelector('video')?.pause();
+});
 // Keep the content through the exit fade. Each opener replaces it before showModal().
 reader.addEventListener('click',e=>{
   if(e.target!==reader) return;
@@ -256,7 +259,7 @@ const research = {
       '在中山大学陈庆明副教授指导下，我负责光纤传感器项目，器件的应变灵敏度达到 23.46 dB/ε。我们还用光传感器和微控制器搭建便携系统，测量了 0° 到 30° 的手指弯曲角度。',
       '在 FOSGlove 项目中，我搭建了五通道读出系统，训练神经网络从光强信号中估计各关节的角度，再驱动机械手复现动作。'
     ],
-    links: [['#publications','Papers','相关论文'],['files/fosglove-poster.webp','Project poster (中文)','项目海报'],['https://mst.sysu.edu.cn/article/1368','SYSU feature','学院报道']]
+    links: [['#publications','Papers','相关论文'],['files/fosglove.mp4','Video (MP4)','演示视频 (MP4)'],['files/fosglove-poster.webp','Project poster (中文)','项目海报'],['https://mst.sysu.edu.cn/article/1368','SYSU feature','学院报道']]
   },
   photonics: {
     en: [
@@ -318,7 +321,9 @@ function viewImage(src, title, alt) {
 }
 function showResearch(button){
   const info = research[button.dataset.topic];
-  const visual = button.closest('article').querySelector('.art').cloneNode(true);
+  const card = button.closest('article');
+  const demo = card.querySelector('template');
+  const visual = (demo ? demo.content.firstElementChild : card.querySelector('.art')).cloneNode(true);
   const texts = translate(info.en,info.zh).map(text=>{
     const p=document.createElement('p');
     p.textContent=text;
@@ -343,7 +348,13 @@ function showResearch(button){
     resources.append(link);
   }
   body.replaceChildren(visual,...texts,resources);
-  showReader(button.textContent);
+  showReader(button.textContent, Boolean(demo));
+  // The video is only loaded after the visitor opens this project.
+  if (demo && motion.matches) {
+    const video = visual.querySelector('video');
+    video.muted = true;
+    video.play().catch(() => {}); // Native controls remain available if playback is blocked.
+  }
 }
 $$('[data-topic]').forEach(b=>b.onclick=()=>showResearch(b));
 $$('.figure').forEach(b=>{
