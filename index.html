@@ -9,17 +9,15 @@
   <meta property="og:title" content="Yikang Peng · 彭怡康">
   <meta property="og:description" content="Optical computing, wearable sensing and integrated photonics at Sun Yat-sen University and SUSTech.">
   <meta property="og:type" content="profile">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="preload" href="assets/fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
   <script>
     try {
       if (localStorage.getItem("yp-theme") === "dark") document.documentElement.dataset.theme = "dark";
       if (localStorage.getItem("yp-language") === "zh") document.documentElement.lang = "zh-CN";
     } catch {}
   </script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css" fetchpriority="high">
+  <script src="site.js" defer fetchpriority="high"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org", "@type": "Person",
@@ -81,7 +79,7 @@
             <a href="https://www.linkedin.com/in/yikang-peng-a50925402" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
           </div>
         </div>
-        <div class="portrait"><img src="assets/yikang-peng.jpg" width="800" height="1000" alt="Yikang Peng 彭怡康" fetchpriority="high"></div>
+        <div class="portrait"><img src="assets/preview/portrait.webp" width="640" height="800" alt="Yikang Peng 彭怡康" fetchpriority="high"></div>
       </div>
     </section>
     <div class="wrap">
@@ -98,13 +96,13 @@
         </div>
         <div id="projects" class="topics">
           <article class="topic">
-            <div class="art" data-preview="assets/research/optical-network.mp4"><img src="assets/research/optical-network.webp" width="968" height="440" alt=""></div>
+            <div class="art" data-preview="assets/preview/optical-network.mp4"><img src="assets/preview/optical-network.webp" width="528" height="240" decoding="async" loading="lazy" alt=""></div>
             <h3><button data-topic="networks" aria-haspopup="dialog"><span data-zh="光学神经网络">Optical Neural Networks</span><svg class="icon"><use href="#i-plus"/></svg></button></h3>
             <p data-zh="模拟光在衍射层间的传播，在器件分辨率和调制方式的限制下训练网络。">Modeling diffraction and training optical networks within hardware limits.</p>
           </article>
           <article class="topic">
-            <div class="art" data-preview="assets/research/wearable-sensing.mp4">
-              <img src="assets/research/wearable-sensing.webp" width="968" height="440" alt="">
+            <div class="art" data-preview="assets/preview/wearable-sensing.mp4">
+              <img src="assets/preview/wearable-sensing.webp" width="528" height="240" decoding="async" loading="lazy" alt="">
               <span class="demo-tag" id="demo-label">
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 1.9a.9.9 0 0 1 1.35-.78l7.1 4.1a.9.9 0 0 1 0 1.56l-7.1 4.1A.9.9 0 0 1 2 10.1z"/></svg>
                 <span data-zh="实验实拍">Lab demo</span><time datetime="PT6.48S">0:06</time>
@@ -114,7 +112,7 @@
             <p data-zh="利用柔性聚合物光纤测量手指弯曲角度，驱动机械手复现动作。">Using flexible optical fibers to measure finger motion and control a robotic hand.</p>
             <template>
               <figure class="demo">
-                <video src="files/fosglove.mp4" poster="assets/research/fosglove.webp" width="1600" height="884" controls muted playsinline preload="metadata" aria-labelledby="demo-caption"></video>
+                <video src="assets/preview/fosglove.mp4" poster="assets/preview/fosglove.webp" width="968" height="534" controls muted playsinline preload="none" aria-labelledby="demo-caption"></video>
                 <figcaption id="demo-caption">
                   <span class="en">The robotic hand on the right mirrors gestures captured by FOSGlove at the top left.</span>
                   <span class="zh">左上方的 FOSGlove 光纤手套捕捉手势，右下方的机械手复现动作。</span>
@@ -123,7 +121,7 @@
             </template>
           </article>
           <article class="topic">
-            <div class="art" data-preview="assets/research/integrated-photonics.mp4"><img src="assets/research/integrated-photonics.webp" width="968" height="440" alt=""></div>
+            <div class="art" data-preview="assets/preview/integrated-photonics.mp4"><img src="assets/preview/integrated-photonics.webp" width="528" height="240" decoding="async" loading="lazy" alt=""></div>
             <h3><button data-topic="photonics" aria-haspopup="dialog"><span data-zh="集成光子学">Integrated Photonics</span><svg class="icon"><use href="#i-plus"/></svg></button></h3>
             <p data-zh="研究片上光波导中的有源器件，参与器件制备与光学表征。">Fabricating and characterizing active devices for on-chip optical waveguides.</p>
           </article>
@@ -135,7 +133,7 @@
           <a class="text-action" href="files/yikang-peng.bib" download><svg class="icon"><use href="#i-code"/></svg><span data-zh="下载全部 BibTeX">Download BibTeX</span></a>
         </div>
         <article class="paper" id="cleo-2026">
-          <button class="figure" aria-haspopup="dialog" aria-label="Enlarge CLEO 2026 results" data-label="放大 CLEO 2026 实验图"><img loading="lazy" src="assets/papers/cleo.jpg" alt="Optical loss at different strains and finger bending angles" data-alt="不同应变和手指弯曲角度下的光损耗"></button>
+          <button class="figure" aria-haspopup="dialog" aria-label="Enlarge CLEO 2026 results" data-label="放大 CLEO 2026 实验图"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/preview/cleo.webp" data-full="assets/papers/cleo.jpg" alt="Optical loss at different strains and finger bending angles" data-alt="不同应变和手指弯曲角度下的光损耗"></button>
           <div>
             <div class="venue">CLEO 2026<span>JW1.92</span></div>
             <h3><a href="https://doi.org/10.1364/CLEO_AT.2026.JW1.92" target="_blank" rel="noopener">A dye doped polymer fiber based optical strain sensor</a></h3>
@@ -149,7 +147,7 @@
           </div>
         </article>
         <article class="paper" id="cleo-pr-2026">
-          <button class="figure" aria-haspopup="dialog" aria-label="Enlarge CLEO-PR 2026 sensor setup" data-label="放大 CLEO-PR 2026 传感器图"><img loading="lazy" src="assets/papers/cleo-pr.jpg" alt="Dye-doped fiber and finger bending experiments at 10, 20 and 30 degrees" data-alt="染料掺杂光纤及手指弯曲 10°、20° 和 30° 的实验"></button>
+          <button class="figure" aria-haspopup="dialog" aria-label="Enlarge CLEO-PR 2026 sensor setup" data-label="放大 CLEO-PR 2026 传感器图"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/preview/cleo-pr.webp" data-full="assets/papers/cleo-pr.jpg" alt="Dye-doped fiber and finger bending experiments at 10, 20 and 30 degrees" data-alt="染料掺杂光纤及手指弯曲 10°、20° 和 30° 的实验"></button>
           <div>
             <div class="venue">CLEO-PR 2026<span>C-027</span></div>
             <h3><a href="https://doi.org/10.1109/CLEO-PR70283.2026.11765722" target="_blank" rel="noopener">Portable Dye-Doped Polymer Optical Fiber Sensor for Wearable Finger Bending Detection</a></h3>
@@ -162,7 +160,7 @@
           </div>
         </article>
         <article class="paper" id="acp-2025">
-          <button class="figure" aria-haspopup="dialog" aria-label="Enlarge ACP 2025 spectra" data-label="放大 ACP 2025 光谱图"><img loading="lazy" src="assets/papers/acp.jpg" alt="Optical loss spectra at strains of 0 to 20 percent" data-alt="应变从 0% 到 20% 时的光损耗谱"></button>
+          <button class="figure" aria-haspopup="dialog" aria-label="Enlarge ACP 2025 spectra" data-label="放大 ACP 2025 光谱图"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/preview/acp.webp" data-full="assets/papers/acp.jpg" alt="Optical loss spectra at strains of 0 to 20 percent" data-alt="应变从 0% 到 20% 时的光损耗谱"></button>
           <div>
             <div class="venue">ACP 2025</div>
             <h3><a href="https://doi.org/10.1109/ACP66871.2025.11350589" target="_blank" rel="noopener">A Dye-doped Polymer Fiber Based Strain Sensor</a></h3>
@@ -181,7 +179,7 @@
         <div class="timeline">
           <article>
             <div class="date" data-zh="2026.07 至今">Jul 2026 – Present</div>
-            <img class="seal" src="assets/sustech.png" width="76" height="76" alt="SUSTech" data-alt="南方科技大学校徽" loading="lazy">
+            <img class="seal" srcset="assets/preview/sustech.webp 1x" src="assets/sustech.png" decoding="async" fetchpriority="low" width="76" height="76" alt="SUSTech" data-alt="南方科技大学校徽" loading="lazy">
             <div class="appointment">
               <h3 data-zh="南方科技大学">Southern University of Science and Technology</h3>
               <div class="group">
@@ -194,7 +192,7 @@
           </article>
           <article>
             <div class="date" data-zh="2024.12 – 2026.07">Dec 2024 – Jul 2026</div>
-            <img class="seal" src="assets/sysu.png" width="76" height="76" alt="SYSU" data-alt="中山大学校徽" loading="lazy">
+            <img class="seal" srcset="assets/preview/sysu.webp 1x" src="assets/sysu.png" decoding="async" fetchpriority="low" width="76" height="76" alt="SYSU" data-alt="中山大学校徽" loading="lazy">
             <div class="appointment">
               <h3 data-zh="中山大学">Sun Yat-sen University</h3>
               <div class="group">

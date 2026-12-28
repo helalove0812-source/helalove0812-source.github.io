@@ -183,8 +183,17 @@ const body = $('#dialog-body');
 const animationToggle = $('#animations');
 const previews = $$('.topic .art[data-preview]');
 const inView = new Set();
+const gloveCard = $('[data-topic="sensing"]').closest('article');
+let gloveDemo;
+function getDemo() {
+  // Import directly into this page so the video resolves URLs against the live document.
+  if (!gloveDemo) gloveDemo=document.importNode(gloveCard.querySelector('template').content.firstElementChild,true);
+  return gloveDemo;
+}
 const allowPreviews = () => motion.matches && !navigator.connection?.saveData;
 let animating = allowPreviews();
+let previewsReady = false;
+let enlargedArt = null;
 
 function labelAnimations() {
   if (!animationToggle) return;
@@ -193,22 +202,21 @@ function labelAnimations() {
   animationToggle.setAttribute('aria-label',label);
   animationToggle.querySelector('span').textContent=label;
 }
-function makePreview(art, controls=false) {
+function makePreview(art) {
   const clip=document.createElement('video');
   clip.muted=true;
   clip.playsInline=true;
   clip.loop=true;
-  clip.controls=controls;
   clip.preload='none';
   clip.poster=art.querySelector('img').src;
-  if (controls) clip.setAttribute('aria-label',art.closest('article').querySelector('button').textContent);
-  else clip.setAttribute('aria-hidden','true');
+  clip.setAttribute('aria-hidden','true');
+  clip.addEventListener('playing',()=>clip.classList.add('ready'),{once:true});
   clip.src=art.dataset.preview;
   return clip;
 }
 // Keep the still in place until decoding succeeds. Offscreen cards never start a download.
 function syncPreviews() {
-  const active=animating && !reader.open && !document.hidden;
+  const active=previewsReady && animating && !reader.open && !document.hidden;
   for (const art of previews) {
     let clip=art.querySelector('video');
     if (!active || !inView.has(art)) {
@@ -217,7 +225,6 @@ function syncPreviews() {
     }
     if (!clip) {
       clip=makePreview(art);
-      clip.addEventListener('playing',()=>clip.classList.add('ready'),{once:true});
       art.querySelector('img').after(clip);
     }
     if (clip.paused) clip.play().catch(()=>{}); // Static fallback on playback restrictions.
@@ -225,10 +232,25 @@ function syncPreviews() {
 }
 if (animationToggle && 'IntersectionObserver' in window) {
   animationToggle.hidden=false;
+  // Defer decorative traffic until the portrait is ready. A click always bypasses this gate.
+  const startPreviews=()=>{
+    if (previewsReady) return;
+    previewsReady=true;
+    syncPreviews();
+  };
+  const portrait=$('.portrait img');
+  if (!portrait.complete) {
+    portrait.addEventListener('load',startPreviews,{once:true});
+    portrait.addEventListener('error',startPreviews,{once:true});
+    setTimeout(startPreviews,1500);
+  } else requestAnimationFrame(startPreviews);
   const observer=new IntersectionObserver(entries=>{
     for (const entry of entries) {
-      if (entry.intersectionRatio>=.18) inView.add(entry.target);
-      else inView.delete(entry.target);
+      if (entry.intersectionRatio>=.18) {
+        inView.add(entry.target);
+        // The small poster is useful on touch screens too. Leave the video unopened.
+        if (gloveCard.contains(entry.target) && !navigator.connection?.saveData) getDemo();
+      } else inView.delete(entry.target);
     }
     syncPreviews();
   },{threshold:.18});
@@ -242,6 +264,21 @@ if (animationToggle && 'IntersectionObserver' in window) {
   motion.addEventListener('change',()=>setAnimating(allowPreviews()));
   document.addEventListener('visibilitychange',syncPreviews);
 }
+
+// Reuse one native player. Warm the experiment only on deliberate interest.
+let warmTimer;
+function warmDemo() {
+  if (navigator.connection?.saveData || document.hidden || reader.open) return;
+  const video=getDemo().querySelector('video');
+  if (video.preload==='auto') return;
+  video.preload='auto';
+  if (video.networkState===HTMLMediaElement.NETWORK_EMPTY) video.load();
+}
+gloveCard.addEventListener('pointerenter',e=>{
+  if (e.pointerType==='mouse') warmTimer=setTimeout(warmDemo,180);
+});
+gloveCard.addEventListener('pointerleave',()=>clearTimeout(warmTimer));
+gloveCard.addEventListener('focusin',warmDemo);
 
 const languageItems = $$('[data-zh]').map(el=>[el,el.textContent]);
 const labels = $$('[data-label]').map(el=>[el,el.getAttribute('aria-label')]);
@@ -291,7 +328,18 @@ function showReader(title,media=false) {
 }
 $('.dismiss').onclick = ()=>reader.close();
 reader.addEventListener('close', () => {
-  if (!reader.open) body.querySelector('video')?.pause();
+  if (reader.open) return;
+  const clip=body.querySelector('video');
+  clip?.pause();
+  if (enlargedArt) {
+    const still=enlargedArt.querySelector('img');
+    clip.replaceWith(still.cloneNode());
+    clip.controls=false;
+    clip.removeAttribute('aria-label');
+    clip.setAttribute('aria-hidden','true');
+    still.after(clip);
+    enlargedArt=null;
+  }
   syncPreviews();
 });
 // Keep the content through the exit fade. Each opener replaces it before showModal().
@@ -312,7 +360,7 @@ const research = {
       '实际器件只能以有限的精度调节相位。我把纯相位调制和有限分辨率这两项约束纳入训练，观察有噪声时网络深度与正则化对收敛的影响。',
       '在光纤传播模型中，我还考察了群速度色散引起的脉冲展宽，以及克尔效应引起的非线性相移。'
     ],
-    links: [['https://www.jwma-lab.com/','MacroPhotonic Lab','宏观光子实验室官网'],['#experience','Research experience','科研经历']]
+    links: [['https://www.jwma-lab.com/','MacroPhotonic Lab','宏观光子实验室官网'],['#experience','Research experience','科研经历'],['assets/research/optical-network.mp4','Full-size animation','高清动画']]
   },
   sensing: {
     en: [
@@ -325,7 +373,7 @@ const research = {
       '在中山大学陈庆明副教授指导下，我负责光纤传感器项目，器件的应变灵敏度达到 23.46 dB/ε。我们还用光传感器和微控制器搭建便携系统，测量了 0° 到 30° 的手指弯曲角度。',
       '在 FOSGlove 项目中，我搭建了五通道读出系统，训练神经网络从光强信号中估计各关节的角度，再驱动机械手复现动作。'
     ],
-    links: [['#publications','Papers','相关论文'],['files/fosglove.mp4','Video (MP4)','演示视频 (MP4)'],['files/fosglove-poster.webp','Project poster (中文)','项目海报'],['https://mst.sysu.edu.cn/article/1368','SYSU feature','学院报道']]
+    links: [['#publications','Papers','相关论文'],['files/fosglove.mp4','HD video (MP4)','高清实拍 (MP4)'],['files/fosglove-poster.webp','Project poster (中文)','项目海报'],['https://mst.sysu.edu.cn/article/1368','SYSU feature','学院报道']]
   },
   photonics: {
     en: [
@@ -336,7 +384,7 @@ const research = {
       '我在中山大学参与的第一个研究项目是片上集成光波导有源器件。在陈庆明副教授的课题组，我参与了器件制备、光学测试和实验数据分析。',
       '这段经历让我开始关注制备工艺与测量信号之间的关系。后来研究柔性光纤时，我也沿用了这种思路，考察纤维几何尺寸和染料浓度如何影响探测器接收到的光强。'
     ],
-    links: [['https://mst.sysu.edu.cn/node/441','Research group at SYSU','导师主页'],['#experience','Research experience','科研经历']]
+    links: [['https://mst.sysu.edu.cn/node/441','Research group at SYSU','导师主页'],['#experience','Research experience','科研经历'],['assets/research/integrated-photonics.mp4','Full-size animation','高清动画']]
   }
 };
 
@@ -370,9 +418,15 @@ const citations = {
 }`
 };
 
-function viewImage(src, title, alt) {
+function viewImage(src, title, alt, preview) {
   const image = new Image();
-  image.src = src;
+  // The existing thumbnail stays visible while the browser decodes the original.
+  image.decoding='async';
+  image.onload=image.onerror=()=>{
+    image.onload=image.onerror=null;
+    if (reader.open && body.contains(image)) image.src=src;
+  };
+  image.src=preview || 'assets/preview/'+src.split('/').pop();
   image.alt = alt;
   image.className = 'viewer';
   const link = document.createElement('a');
@@ -388,10 +442,18 @@ function viewImage(src, title, alt) {
 function showResearch(button){
   const info = research[button.dataset.topic];
   const card = button.closest('article');
-  const demo = card.querySelector('template');
+  const demo = card===gloveCard;
   const art = card.querySelector('.art');
-  const visual = demo ? demo.content.firstElementChild.cloneNode(true) : art.cloneNode(false);
-  if (!demo) visual.append(art.dataset.preview ? makePreview(art,true) : art.querySelector('img').cloneNode());
+  const visual = demo ? getDemo() : art.cloneNode(false);
+  if (!demo) {
+    // Move the buffered player into the dialog instead of requesting the same clip twice.
+    enlargedArt=art;
+    const clip=art.querySelector('video') || makePreview(art);
+    clip.controls=true;
+    clip.removeAttribute('aria-hidden');
+    clip.setAttribute('aria-label',button.textContent);
+    visual.append(clip);
+  }
   const texts = translate(info.en,info.zh).map(text=>{
     const p=document.createElement('p');
     p.textContent=text;
@@ -419,6 +481,7 @@ function showResearch(button){
   showReader(button.textContent, Boolean(demo));
   // Only the glove opens the actual experiment. Other topics enlarge their animation.
   const video = visual.querySelector('video');
+  if (demo && video.currentTime) video.currentTime=0;
   if (video && (demo ? motion.matches : animating)) {
     video.muted = true;
     video.play().catch(() => {}); // Native controls remain available if playback is blocked.
@@ -429,7 +492,7 @@ $$('.figure').forEach(b=>{
   b.onclick=()=>{
     const img = b.querySelector('img');
     const venue=b.closest('article').querySelector('.venue').firstChild.textContent;
-    viewImage(img.src,venue+translate(' · Experiment',' 实验图'),img.alt);
+    viewImage(img.dataset.full || img.src,venue+translate(' · Experiment',' 实验图'),img.alt,img.src);
   };
 });
 $$('[data-poster]').forEach(a=>{

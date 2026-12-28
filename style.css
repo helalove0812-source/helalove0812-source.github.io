@@ -215,7 +215,7 @@ dialog::backdrop { background: rgb(7 19 43 / .53); backdrop-filter: blur(5px); }
 #dialog-body .resources { margin-top: 1rem; }
 #dialog-body pre { background: var(--tint); padding: 1rem; font: .92rem/1.55 Consolas,monospace; overflow-wrap: anywhere; white-space: pre-wrap; border-radius: 9px; margin: 0 0 1rem; }
 dialog.media { width: min(910px,94%); }
-/* Match the demo's 1600:884 frame at the height limit on short displays. */
+/* Match the demo's aspect ratio at the height limit on short displays. */
 dialog.media:has(.demo) { width: min(910px, 94%, max(560px, 105dvh + 3.5rem)); }
 .demo { margin: 0 0 1.35rem; }
 .demo video { display: block; width: 100%; height: auto; max-height: 58dvh; object-fit: contain; background: #07111e; border-radius: 10px; }
@@ -383,7 +383,8 @@ dialog.media:has(.demo) { width: min(910px, 94%, max(560px, 105dvh + 3.5rem)); }
   to { opacity: 0; stroke-dashoffset: calc(var(--tail) - 940px); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .biography > *, .arrived { animation: arrive .54s var(--ease-out) backwards; }
+  .biography > *, .arrived { animation: arrive .42s var(--ease-out) backwards; }
+  .biography > * { --start-opacity: .65; }
   .arrived { --start-opacity: .38; }
   .position { animation-delay: 55ms; }
   .bio { animation-delay: 105ms; }
