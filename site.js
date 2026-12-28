@@ -178,6 +178,71 @@ if ('ResizeObserver' in window) {
 }
 compactNav.addEventListener('change',()=>setMenu(false));
 
+const reader = $('#reader');
+const body = $('#dialog-body');
+const animationToggle = $('#animations');
+const previews = $$('.topic .art[data-preview]');
+const inView = new Set();
+const allowPreviews = () => motion.matches && !navigator.connection?.saveData;
+let animating = allowPreviews();
+
+function labelAnimations() {
+  if (!animationToggle) return;
+  const label = animating ? translate('Pause animations','暂停动画') : translate('Play animations','播放动画');
+  animationToggle.classList.toggle('paused',!animating);
+  animationToggle.setAttribute('aria-label',label);
+  animationToggle.querySelector('span').textContent=label;
+}
+function makePreview(art, controls=false) {
+  const clip=document.createElement('video');
+  clip.muted=true;
+  clip.playsInline=true;
+  clip.loop=true;
+  clip.controls=controls;
+  clip.preload='none';
+  clip.poster=art.querySelector('img').src;
+  if (controls) clip.setAttribute('aria-label',art.closest('article').querySelector('button').textContent);
+  else clip.setAttribute('aria-hidden','true');
+  clip.src=art.dataset.preview;
+  return clip;
+}
+// Keep the still in place until decoding succeeds. Offscreen cards never start a download.
+function syncPreviews() {
+  const active=animating && !reader.open && !document.hidden;
+  for (const art of previews) {
+    let clip=art.querySelector('video');
+    if (!active || !inView.has(art)) {
+      clip?.pause();
+      continue;
+    }
+    if (!clip) {
+      clip=makePreview(art);
+      clip.addEventListener('playing',()=>clip.classList.add('ready'),{once:true});
+      art.querySelector('img').after(clip);
+    }
+    if (clip.paused) clip.play().catch(()=>{}); // Static fallback on playback restrictions.
+  }
+}
+if (animationToggle && 'IntersectionObserver' in window) {
+  animationToggle.hidden=false;
+  const observer=new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (entry.intersectionRatio>=.18) inView.add(entry.target);
+      else inView.delete(entry.target);
+    }
+    syncPreviews();
+  },{threshold:.18});
+  previews.forEach(art=>observer.observe(art));
+  const setAnimating=enabled=>{
+    animating=enabled;
+    labelAnimations();
+    syncPreviews();
+  };
+  animationToggle.onclick=()=>setAnimating(!animating);
+  motion.addEventListener('change',()=>setAnimating(allowPreviews()));
+  document.addEventListener('visibilitychange',syncPreviews);
+}
+
 const languageItems = $$('[data-zh]').map(el=>[el,el.textContent]);
 const labels = $$('[data-label]').map(el=>[el,el.getAttribute('aria-label')]);
 const alternatives = $$('img[data-alt]').map(el=>[el,el.alt]);
@@ -185,6 +250,7 @@ function updateLanguage(){
   languageItems.forEach(([el,en])=> el.textContent = translate(en,el.dataset.zh));
   labels.forEach(([el,en])=> el.setAttribute('aria-label', translate(en,el.dataset.label)));
   alternatives.forEach(([el,en])=> el.alt=translate(en,el.dataset.alt));
+  labelAnimations();
   document.title=translate('Yikang Peng 彭怡康 | Photonics Research','彭怡康 Yikang Peng | 学术主页');
   highlight();
   alignMarker();
@@ -215,18 +281,18 @@ $('#theme').onclick = () => {
 updateLanguage();
 updateTheme();
 
-const reader = $('#reader');
-const body = $('#dialog-body');
 function showReader(title,media=false) {
   $('#dialog-title').textContent = title;
   reader.classList.toggle('media',media);
   if(!reader.open) reader.showModal();
+  syncPreviews();
   reader.scrollTop=0;
   $('.dismiss').focus({preventScroll:true});
 }
 $('.dismiss').onclick = ()=>reader.close();
 reader.addEventListener('close', () => {
   if (!reader.open) body.querySelector('video')?.pause();
+  syncPreviews();
 });
 // Keep the content through the exit fade. Each opener replaces it before showModal().
 reader.addEventListener('click',e=>{
@@ -323,7 +389,9 @@ function showResearch(button){
   const info = research[button.dataset.topic];
   const card = button.closest('article');
   const demo = card.querySelector('template');
-  const visual = (demo ? demo.content.firstElementChild : card.querySelector('.art')).cloneNode(true);
+  const art = card.querySelector('.art');
+  const visual = demo ? demo.content.firstElementChild.cloneNode(true) : art.cloneNode(false);
+  if (!demo) visual.append(art.dataset.preview ? makePreview(art,true) : art.querySelector('img').cloneNode());
   const texts = translate(info.en,info.zh).map(text=>{
     const p=document.createElement('p');
     p.textContent=text;
@@ -349,9 +417,9 @@ function showResearch(button){
   }
   body.replaceChildren(visual,...texts,resources);
   showReader(button.textContent, Boolean(demo));
-  // The video is only loaded after the visitor opens this project.
-  if (demo && motion.matches) {
-    const video = visual.querySelector('video');
+  // Only the glove opens the actual experiment. Other topics enlarge their animation.
+  const video = visual.querySelector('video');
+  if (video && (demo ? motion.matches : animating)) {
     video.muted = true;
     video.play().catch(() => {}); // Native controls remain available if playback is blocked.
   }
