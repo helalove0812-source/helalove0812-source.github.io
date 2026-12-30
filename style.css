@@ -136,22 +136,6 @@ h3,h4 { font-size: 1.235rem; font-weight: 620; line-height: 1.42; letter-spacing
 .topic .art { position: relative; isolation: isolate; pointer-events: none; }
 .topic .art video { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
 .topic .art video.ready { opacity: 1; }
-.demo-tag {
-  position: absolute; left: 3%; top: 6%; pointer-events: none; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: .28rem;
-  padding: .26rem .49rem; color: white; background: rgb(5 20 39 / .78);
-  border: 1px solid #d1f4ff55; border-radius: 2rem;
-  font-size: .735rem; font-weight: 550; line-height: 1.3;
-}
-.demo-tag span { font-weight: 600; }
-.demo-tag time { padding-left: .37rem; margin-left: .12rem; border-left: 1px solid #fff5; }
-.demo-tag svg { width: .65rem; height: .65rem; }
-.demo-tag time { font-variant-numeric: tabular-nums; }
-@media (min-width:761px) and (max-width:1020px) {
-  .demo-tag { padding: .36rem; }
-  .demo-tag time,.demo-tag span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
-.topic:is(:hover,:focus-within) .demo-tag { background: #124bc6; border-color: #92caff; }
 .topic h3 { margin: 1.05rem 0 .42rem; font-size: clamp(1.06rem,1.45vw,1.27rem); }
 .topic button { display: flex; align-items: center; justify-content: space-between; gap: .25em; width: 100%; text-align: left; letter-spacing: inherit; }
 .topic button::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
@@ -477,12 +461,12 @@ dialog.media:has(.demo) { width: min(910px, 94%, max(560px, 105dvh + 3.5rem)); }
   }
   .lit .pulse ~ .pulse path { animation-duration: 3s; animation-delay: .85s; }
 
-  /* Move only the optical layers. The pointer target, caption and demo badge stay legible. */
+  /* Move only the optical layers. The pointer target and captions stay in place. */
   .topic .art {
     --light: 92 178 255;
     transition: transform .6s var(--ease-out), box-shadow .45s;
   }
-  .topic .art:has(.demo-tag) { --light: 83 241 205; }
+  .topic .art[data-preview*="wearable-sensing"] { --light: 83 241 205; }
   .topic .art[data-preview*="integrated-photonics"] { --light: 255 158 88; }
   .topic .art :is(img,video) { transition: transform .65s var(--ease-out), opacity .25s; }
   .topic .art::before, .topic .art::after {
@@ -510,8 +494,6 @@ dialog.media:has(.demo) { width: min(910px, 94%, max(560px, 105dvh + 3.5rem)); }
   }
   .topic .art.tracking::before, .topic .art.tracking::after { opacity: 1; }
   .topic .art.tracking::after { transform: translate(calc(50% * var(--field-x)),calc(25% * var(--field-y))); }
-  .topic .demo-tag { z-index: 2; }
-  .demo-tag { transition: background-color .22s, border-color .22s; }
   .topic .icon { transition: transform .44s var(--ease-out), color .22s, background-color .22s; }
   .entry-link .icon, .lab-link .icon, .social .icon, #lang .icon { transition: transform .4s var(--ease-out); }
   :is(.entry-link,.lab-link):is(:hover,:focus-visible) .icon { transform: translate(2px,-2px); }
@@ -553,7 +535,7 @@ dialog.media:has(.demo) { width: min(910px, 94%, max(560px, 105dvh + 3.5rem)); }
   *,*::before,*::after,dialog::backdrop { transition-duration: 0s !important; animation: none !important; }
 }
 @media print {
-  .topic video, .demo-tag { display: none; }
+  .topic video { display: none; }
   :root, :root[data-theme=dark] { color-scheme: light; --ink: #111; --surface: white; --line: #bbb; --accent: #134687; --muted: #333; --body: #222; --gutter: 0px; }
   .masthead,.resources,.field,.footnav,.tools,button .icon,.social,.section-head a,.mail button,.entry-link,.portrait::after,.portrait::before { display: none; }
   .intro { display: grid; grid-template-columns: 78% 22%; padding: 0 0 1rem; }
