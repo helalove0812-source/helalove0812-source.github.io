@@ -15,8 +15,8 @@
       if (localStorage.getItem("yp-language") === "zh") document.documentElement.lang = "zh-CN";
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css" fetchpriority="high">
-  <script src="site.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="style.css?v=field2" fetchpriority="high">
+  <script src="site.js?v=field2" defer fetchpriority="high"></script>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script type="application/ld+json">
     {
@@ -222,7 +222,10 @@
             <div class="date" data-zh="2024 年 12 月至 2026 年 7 月">Dec 2024 – Jul 2026</div>
             <img class="seal" srcset="assets/preview/sysu.webp 1x" src="assets/sysu.png" decoding="async" fetchpriority="low" width="76" height="76" alt="SYSU" data-alt="中山大学校徽" loading="lazy">
             <div class="appointment">
-              <h4 data-zh="中山大学">Sun Yat-sen University</h4>
+              <div class="affiliation">
+                <h4 data-zh="中山大学">Sun Yat-sen University</h4>
+                <span class="lab-name" data-zh="微纳光电子器件与制造工艺实验室">Micro- and Nano-Optoelectronic Devices and Fabrication Lab</span>
+              </div>
               <div class="group">
                 <span class="role" data-zh="本科生科研 · 省级大创项目负责人">Undergraduate Researcher &amp; Project Lead</span>
                 <span><span data-zh="导师 ">Advised by </span><a target="_blank" rel="noopener" href="https://mst.sysu.edu.cn/node/441" data-zh="陈庆明副教授">Prof. Qingming Chen</a></span>

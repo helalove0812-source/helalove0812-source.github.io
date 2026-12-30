@@ -114,6 +114,10 @@ def test_research_experience_retains_bilingual_project_details():
     assert "Southern University of Science and Technology" in affiliation
     assert 'href="https://www.jwma-lab.com/"' in affiliation
     assert "MacroPhotonic Lab" in affiliation and "宏观光子实验室" in affiliation
+    sysu_affiliation = sysu.split('class="affiliation">', 1)[1].split("</div>", 1)[0]
+    assert "Sun Yat-sen University" in sysu_affiliation
+    assert "微纳光电子器件与制造工艺实验室" in sysu_affiliation
+    assert "Micro- and Nano-Optoelectronic Devices and Fabrication Lab" in sysu_affiliation
     for text in ("Prof. Qingming Chen", "省级大创项目负责人", "项目获评“优秀”",
                  "Project Lead", "“Excellent”", "FOSGlove", 'id="watch-glove"'):
         assert text in sysu
@@ -154,15 +158,16 @@ def test_papers_and_posters():
 
 def test_static_site_references_resolve():
     import re
+    from urllib.parse import urlsplit
 
     html = read_homepage()
     css = (ROOT / "style.css").read_text(encoding="utf-8")
     links = re.findall(r'(?:href|src)="([^"]+)"', html)
     links.extend(re.findall(r'url\("([^"]+)"\)', css))
-    assert 'href="style.css"' in html
-    assert 'src="site.js"' in html
+    assert re.search(r'<link rel="stylesheet" href="style\.css(?:\?[^"]+)?"', html)
+    assert re.search(r'<script src="site\.js(?:\?[^"]+)?"', html)
     for url in links:
         if url.startswith("#"):
             assert f'id="{url[1:]}"' in html
         elif not url.startswith(("https:", "mailto:")):
-            assert (ROOT / url).is_file(), url
+            assert (ROOT / urlsplit(url).path).is_file(), url

@@ -196,27 +196,45 @@ let animating = allowPreviews();
 let activeArt = null;
 let enlargedArt = null;
 
-// Only the light field follows the pointer. No frame loop runs while idle.
+// The portrait and research images share one pointer tracker. Render the
+// most recent position once per frame, even before a preview has decoded.
 const heroArea = $('#about');
 const waves = $('#waves');
-const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
 let fieldFrame=0;
+let fieldTarget=null;
+let pointerX=0, pointerY=0;
 function resetField() {
   cancelAnimationFrame(fieldFrame);
   fieldFrame=0;
-  waves.style.removeProperty('translate');
+  if (!fieldTarget) return;
+  fieldTarget.classList.remove('tracking');
+  fieldTarget.style.removeProperty('--field-x');
+  fieldTarget.style.removeProperty('--field-y');
+  fieldTarget=null;
 }
-heroArea.addEventListener('pointermove',({clientX,clientY,pointerType})=>{
-  if (fieldFrame || !animating || !motion.matches || !finePointer.matches || pointerType==='touch') return;
-  fieldFrame=requestAnimationFrame(()=>{
-    fieldFrame=0;
-    const box=heroArea.getBoundingClientRect();
-    const dx=((clientX-box.left)/box.width-.5)*22;
-    const dy=((clientY-box.top)/box.height-.5)*16;
-    waves.style.translate=dx.toFixed(1)+'px '+dy.toFixed(1)+'px';
-  });
-},{passive:true});
-heroArea.addEventListener('pointerleave',resetField);
+function paintField() {
+  fieldFrame=0;
+  // Measure the stationary hit area, never the moving image.
+  const hero=fieldTarget===waves;
+  const box=(hero ? heroArea : fieldTarget.closest('.topic')).getBoundingClientRect();
+  const height=hero ? box.height : fieldTarget.offsetHeight;
+  const axis=n=>Math.max(-1,Math.min(1,2*n-1)).toFixed(3);
+  fieldTarget.style.setProperty('--field-x',axis((pointerX-box.left)/box.width));
+  fieldTarget.style.setProperty('--field-y',axis((pointerY-box.top)/height));
+  fieldTarget.classList.add('tracking');
+}
+function trackField(target,event) {
+  if (!animating || !motion.matches || reader.open || document.hidden || event.pointerType==='touch') return;
+  if (fieldTarget!==target) {
+    resetField();
+    fieldTarget=target;
+  }
+  pointerX=event.clientX;
+  pointerY=event.clientY;
+  if (!fieldFrame) fieldFrame=requestAnimationFrame(paintField);
+}
+heroArea.addEventListener('pointermove',event=>trackField(waves,event),{passive:true});
+heroArea.addEventListener('pointerleave',()=>{ if (fieldTarget===waves) resetField(); });
 
 function labelAnimations() {
   if (!animationToggle) return;
@@ -243,6 +261,7 @@ function makePreview(art) {
 // The button covers the whole card. Only its current pointer or keyboard target plays.
 function setPreview(art) {
   activeArt=animating && !reader.open && !document.hidden ? art : null;
+  if (fieldTarget && fieldTarget!==activeArt) resetField();
   for (const item of previews) {
     let clip=item.querySelector('video');
     if (item!==activeArt) {
@@ -265,9 +284,13 @@ function setPreview(art) {
 for (const art of previews) {
   const card=art.closest('.topic');
   const leave=()=>{ if (activeArt===art) setPreview(null); };
-  card.addEventListener('pointerenter',event=>{
-    if (event.pointerType==='mouse' || event.pointerType==='pen') setPreview(art);
-  });
+  const follow=event=>{
+    if (!animating || (event.pointerType!=='mouse' && event.pointerType!=='pen')) return;
+    if (activeArt!==art) setPreview(art);
+    if (activeArt===art) trackField(art,event);
+  };
+  card.addEventListener('pointerenter',follow);
+  card.addEventListener('pointermove',follow,{passive:true});
   card.addEventListener('pointerleave',leave);
   card.addEventListener('pointercancel',leave);
   card.addEventListener('focusin',event=>{
@@ -287,10 +310,7 @@ if (animationToggle) {
   animationToggle.hidden=false;
   const setAnimating=enabled=>{
     animating=enabled;
-    if (!enabled) {
-      resetField();
-      setPreview(null);
-    }
+    if (!enabled) setPreview(null);
     labelAnimations();
   };
   animationToggle.onclick=()=>setAnimating(!animating);
