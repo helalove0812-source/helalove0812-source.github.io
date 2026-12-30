@@ -17,17 +17,17 @@ function drawField() {
     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#83c0ff" stop-opacity="0"/>
       <stop offset=".16" stop-color="#76b8fa" stop-opacity=".17"/>
-      <stop offset=".36" stop-color="#488ffe" stop-opacity=".62"/>
-      <stop offset=".55" stop-color="#2168ff"/>
-      <stop offset=".8" stop-color="#236bf8"/>
-      <stop offset="1" stop-color="#50a4fe"/>
+      <stop offset=".36" stop-color="#488ffe" stop-opacity=".64"/>
+      <stop offset=".55" stop-color="#2856f3"/>
+      <stop offset=".77" stop-color="#5966ed"/>
+      <stop offset="1" stop-color="#28a9ea"/>
     </linearGradient>
     <linearGradient id="ice">
       <stop offset="0" stop-color="#62bfff" stop-opacity="0"/>
       <stop offset=".26" stop-color="#62bfff" stop-opacity=".15"/>
-      <stop offset=".48" stop-color="#399fec"/>
-      <stop offset=".7" stop-color="#79deff"/>
-      <stop offset="1" stop-color="#1a62fd"/>
+      <stop offset=".48" stop-color="#1798ea"/>
+      <stop offset=".7" stop-color="#37d6f2"/>
+      <stop offset="1" stop-color="#2964fc"/>
     </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="white" stop-opacity=".96"/>
@@ -59,36 +59,34 @@ function drawField() {
     }
     parts.push('</g>', trace);
   }
-  strand(35, 'ice', .85, .27, t=>[
-    'M',-20,398+103*t,'C',242,477-94*t,267,431-242*t,431,311-97*t,
-    'S',630,498+135*t,818,327+11*t,'S',998,3+284*t,1135,74+235*t
-  ], 13);
-  strand(44, 'beam', 1.05, .5, t=>[
-    'M',-20,442+66*t,'C',161,481+56*t,255,427-147*t,404+40*t,284+108*t,
-    'S',593,257-264*t,749+50*t,329-78*t,'S',980,46+180*t,1120,81+204*t
+  // The two beams change curvature across their widths. Keep the pulses
+  // attached to real strands so the light stays aligned at any screen size.
+  strand(34, 'beam', 1, .57, t=>[
+    'M',-20,397+86*t,'C',260,520-61*t,335,439-194*t,492,265+76*t,
+    'S',665,454+88*t,819,316+11*t,'S',962,40+151*t,1100,33+182*t
+  ], 12);
+  strand(28, 'ice', 1, .48, t=>[
+    'M',30,393+104*t,'C',310,443-86*t,339,528-118*t,522,304-103*t,
+    'S',710,97+308*t,858,168+110*t,'S',1010,119-195*t,1100,38+68*t
   ]);
-  strand(28, 'ice', 1.1, .52, t=>[
-    'M',0,365+88*t,'C',197,469+36*t,315,464-24*t,473,345-151*t,
-    'S',707,341-290*t,842,213+82*t,'S',1065,80+380*t,1200,20+231*t
+  strand(24, 'beam', 1, .4, t=>[
+    'M',50,430+55*t,'C',290,362+174*t,383,504-66*t,525,182+65*t,
+    'S',726,159+178*t,872,226+145*t,'S',1010,64+214*t,1100,87+297*t
   ]);
-  strand(22, 'beam', .9, .29, t=>[
-    'M',-2,361+93*t,'C',250,483-65*t,363,412+50*t,520,268+126*t,
-    'S',768,16-72*t,883,159-81*t,'S',1010,466-128*t,1190,361-174*t
-  ], 17);
-  strand(9, 'beam', .72, .34, t=>[
-    'M',0,530,'C',260,336-197*t,368,525+65*t,510+46*t,352,
-    'S',835,-60+120*t,1080,156+126*t
-  ]);
+  strand(15, 'ice', 1.1, .47, t=>[
+    'M',-10,500,'C',297,462-180*t,403,513+55*t,536,356-72*t,
+    'S',718,401+79*t,853,364-110*t,'S',1060,93+354*t,1120,110+330*t
+  ], 11);
   let seed=442;
   const rand=()=> (seed=(seed*16807)%2147483647)/2147483647;
-  for(let i=0;i<104;i++){
+  for(let i=0;i<48;i++){
     const x=260+rand()*760;
     const y=305+80*Math.cos(x/87)+(rand()-.52)*(120+rand()*290);
-    const radius=(rand()**3*2.35+.58);
+    const radius=(rand()**3*1.8+.44);
     const a=((x<420?.18:.5)*rand()+.1);
     parts.push(`<circle cx="${x}" cy="${y}" r="${radius}" fill="#408fff" opacity="${a}"/>`);
   }
-  for (const [x,y,r] of [[364,382,3],[466,309,3],[536,230,4.1],[843,305,3.5],[950,207,3.5],[824,162,2.5],[315,409,2.3],[882,267,2.6]]) {
+  for (const [x,y,r] of [[490,292,3.4],[531,211,2.8],[944,169,3.4],[823,320,3],[367,406,2.8],[874,274,2.7]]) {
     parts.push(`<circle cx="${x}" cy="${y}" r="${r*4}" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`);
   }
   svg.innerHTML = parts.join('');
@@ -100,6 +98,7 @@ drawField();
 function observeMotion() {
   if (!motion.matches || !('IntersectionObserver' in window)) return;
   const hero = $('#about');
+  let firstFrame = true;
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const element = entry.target;
@@ -107,14 +106,16 @@ function observeMotion() {
         hero.classList.toggle('lit', entry.isIntersecting);
       } else if (entry.isIntersecting) {
         observer.unobserve(element);
-        if (entry.boundingClientRect.top > 0 && !element.matches(':target, :focus-within')) {
+        if (!firstFrame && !root.classList.contains('paused-motion') &&
+            entry.boundingClientRect.top > 0 && !element.matches(':target, :focus-within')) {
           element.classList.add('arrived');
         }
       }
     }
+    firstFrame = false;
   });
   observer.observe(hero);
-  $$('.topic, .paper, .timeline article, .honors li').forEach(el => observer.observe(el));
+  $$('.topic, .paper, .timeline h3, .timeline article, .honors li').forEach(el => observer.observe(el));
 }
 observeMotion();
 
@@ -183,7 +184,8 @@ const body = $('#dialog-body');
 const animationToggle = $('#animations');
 const previews = $$('.topic .art[data-preview]');
 const inView = new Set();
-const gloveCard = $('[data-topic="sensing"]').closest('article');
+const gloveButton = $('[data-topic="sensing"]');
+const gloveCard = gloveButton.closest('article');
 let gloveDemo;
 function getDemo() {
   // Import directly into this page so the video resolves URLs against the live document.
@@ -195,8 +197,31 @@ let animating = allowPreviews();
 let previewsReady = false;
 let enlargedArt = null;
 
+// Only the light field follows the pointer. No frame loop runs while idle.
+const heroArea = $('#about');
+const waves = $('#waves');
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+let fieldFrame=0;
+function resetField() {
+  cancelAnimationFrame(fieldFrame);
+  fieldFrame=0;
+  waves.style.removeProperty('translate');
+}
+heroArea.addEventListener('pointermove',({clientX,clientY,pointerType})=>{
+  if (fieldFrame || !animating || !motion.matches || !finePointer.matches || pointerType==='touch') return;
+  fieldFrame=requestAnimationFrame(()=>{
+    fieldFrame=0;
+    const box=heroArea.getBoundingClientRect();
+    const dx=((clientX-box.left)/box.width-.5)*22;
+    const dy=((clientY-box.top)/box.height-.5)*16;
+    waves.style.translate=dx.toFixed(1)+'px '+dy.toFixed(1)+'px';
+  });
+},{passive:true});
+heroArea.addEventListener('pointerleave',resetField);
+
 function labelAnimations() {
   if (!animationToggle) return;
+  root.classList.toggle('paused-motion',!animating);
   const label = animating ? translate('Pause animations','暂停动画') : translate('Play animations','播放动画');
   animationToggle.classList.toggle('paused',!animating);
   animationToggle.setAttribute('aria-label',label);
@@ -244,19 +269,33 @@ if (animationToggle && 'IntersectionObserver' in window) {
     portrait.addEventListener('error',startPreviews,{once:true});
     setTimeout(startPreviews,1500);
   } else requestAnimationFrame(startPreviews);
+  // A navigation jump can briefly pass all three cards. Only start a new
+  // download if the card stays in view. Buffered players resume immediately.
+  const pendingClips=new Map();
+  const threshold=.35;
   const observer=new IntersectionObserver(entries=>{
-    for (const entry of entries) {
-      if (entry.intersectionRatio>=.18) {
-        inView.add(entry.target);
-        // The small poster is useful on touch screens too. Leave the video unopened.
-        if (gloveCard.contains(entry.target) && !navigator.connection?.saveData) getDemo();
-      } else inView.delete(entry.target);
+    for (const {target:art,intersectionRatio} of entries) {
+      clearTimeout(pendingClips.get(art));
+      pendingClips.delete(art);
+      if (intersectionRatio<threshold) {
+        inView.delete(art);
+      } else if (art.querySelector('video')) {
+        inView.add(art);
+      } else {
+        pendingClips.set(art,setTimeout(()=>{
+          pendingClips.delete(art);
+          inView.add(art);
+          if (gloveCard.contains(art) && !navigator.connection?.saveData) getDemo();
+          syncPreviews();
+        },180));
+      }
     }
     syncPreviews();
-  },{threshold:.18});
+  },{threshold});
   previews.forEach(art=>observer.observe(art));
   const setAnimating=enabled=>{
     animating=enabled;
+    if (!enabled) resetField();
     labelAnimations();
     syncPreviews();
   };
@@ -268,14 +307,16 @@ if (animationToggle && 'IntersectionObserver' in window) {
 // Reuse one native player. Warm the experiment only on deliberate interest.
 let warmTimer;
 function warmDemo() {
-  if (navigator.connection?.saveData || document.hidden || reader.open) return;
+  const connection=navigator.connection;
+  if (!animating || connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType) ||
+      !inView.has(gloveCard.querySelector('.art')) || document.hidden || reader.open) return;
   const video=getDemo().querySelector('video');
   if (video.preload==='auto') return;
   video.preload='auto';
   if (video.networkState===HTMLMediaElement.NETWORK_EMPTY) video.load();
 }
 gloveCard.addEventListener('pointerenter',e=>{
-  if (e.pointerType==='mouse') warmTimer=setTimeout(warmDemo,180);
+  if (e.pointerType==='mouse') warmTimer=setTimeout(warmDemo,380);
 });
 gloveCard.addEventListener('pointerleave',()=>clearTimeout(warmTimer));
 gloveCard.addEventListener('focusin',warmDemo);
@@ -312,8 +353,9 @@ function toggleTheme() {
   updateTheme();
 }
 $('#theme').onclick = () => {
-  if (motion.matches && document.startViewTransition) document.startViewTransition(toggleTheme);
-  else toggleTheme();
+  if (!motion.matches || !document.startViewTransition) return toggleTheme();
+  // Resizing the viewport can skip the crossfade. The theme still updates.
+  document.startViewTransition(toggleTheme).ready.catch(()=>{});
 };
 updateLanguage();
 updateTheme();
@@ -351,29 +393,29 @@ reader.addEventListener('click',e=>{
 const research = {
   networks: {
     en: [
-      'At SUSTech, I work with Prof. Jingwen Ma on optical neural networks. My simulator follows a light field as it diffracts between layers. I use Fresnel and angular spectrum methods to calculate the field at each plane.',
-      'A physical modulator can adjust phase only in finite steps. I include that constraint during training and study how layer depth and regularization affect convergence in the presence of noise.',
-      'For propagation in fibers, I also model how dispersion broadens a pulse and how the Kerr effect changes its phase.'
+      'In Prof. Jingwen Ma’s group at SUSTech, I built a GPU-accelerated simulator for optical neural networks. It uses Fresnel diffraction and the angular spectrum method to calculate the light field at each layer.',
+      'I model the discrete phase settings available on a physical modulator. By varying network depth and regularization, I study how these choices affect convergence when the signal is noisy.',
+      'I also model pulse propagation in optical fibers, including broadening from group velocity dispersion and the nonlinear phase shift from the Kerr effect.'
     ],
     zh: [
-      '在南方科技大学，我跟随马静文副教授研究光学神经网络。我用菲涅耳衍射和角谱法模拟光场在不同衍射层之间的传播。',
-      '实际器件只能以有限的精度调节相位。我把纯相位调制和有限分辨率这两项约束纳入训练，观察有噪声时网络深度与正则化对收敛的影响。',
+      '在南方科技大学马静文副教授课题组，我开发了 GPU 加速的光学神经网络仿真器，用菲涅耳衍射和角谱法逐层计算光场分布。',
+      '实际的纯相位调制器只能在有限的相位值之间切换。我在训练中模拟这一限制，比较不同网络深度和正则化设置下，噪声对训练收敛的影响。',
       '在光纤传播模型中，我还考察了群速度色散引起的脉冲展宽，以及克尔效应引起的非线性相移。'
     ],
     links: [['https://www.jwma-lab.com/','MacroPhotonic Lab','宏观光子实验室官网'],['#research-experience','Research experience','研究经历'],['assets/research/optical-network.mp4','Full-size animation','高清动画']]
   },
   sensing: {
     en: [
-      'At Sun Yat-sen University, I led a provincial-level undergraduate innovation project on wearable optical fiber sensors under the supervision of Prof. Qingming Chen. The project earned an “Excellent” rating.',
-      'A finger bends, stretching a short section of dye-doped polymer fiber. The longer optical path lets the dye absorb more light. Measuring the transmitted light gives us a way to estimate the bend angle.',
+      'At Sun Yat-sen University, I led a provincial-level undergraduate innovation project on wearable optical fiber sensors. Prof. Qingming Chen advised the project, which received an “Excellent” rating.',
+      'When a finger bends, it stretches a dye-doped polymer fiber. Light travels farther through the dye, so less reaches the detector. We use that change in intensity to estimate the bend angle.',
       'Our sensor achieved a sensitivity of 23.46 dB per unit strain. Using a light sensor and a microcontroller, we built a portable system that measured finger bending angles from 0° to 30°.',
-      'For FOSGlove, I built a five-channel readout and trained a neural network to estimate finger joint angles. Those estimates drive a robotic hand.'
+      'For FOSGlove, I designed and built a five-channel optical readout. I trained a neural network to convert the five signals into joint angles that drive the robotic hand.'
     ],
     zh: [
       '在中山大学陈庆明副教授的指导下，我担任省级大创项目负责人，带领团队研发可穿戴光纤传感器。项目获评“优秀”。',
-      '弯曲手指会拉伸一小段掺有染料的聚合物光纤。光在纤维中经过的路径越长，染料吸收的光就越多。通过测量透射光强，我们可以估计手指弯曲的角度。',
+      '手指弯曲时，手套上的染料掺杂聚合物光纤随之拉伸。光在纤维中传播的距离变长，染料吸收的光也随之增多。我们利用透射光强的变化估计手指弯曲的角度。',
       '传感器的应变灵敏度达到 23.46 dB/ε。我们还用光传感器和微控制器搭建了便携系统，测量了 0° 到 30° 的手指弯曲角度。',
-      '在 FOSGlove 项目中，我搭建了五通道读出系统，训练神经网络从光强信号中估计各关节的角度，再驱动机械手复现动作。'
+      '我为 FOSGlove 设计并搭建了五通道光学读出系统，训练神经网络将五路光强信号转换为手指关节角度，驱动机械手复现手势。'
     ],
     links: [['#publications','Papers','相关论文'],['files/fosglove.mp4','HD video (MP4)','高清实拍 (MP4)'],['files/fosglove-poster.webp','Project poster (中文)','项目海报'],['https://mst.sysu.edu.cn/article/1368','SYSU feature','学院报道']]
   },
@@ -484,12 +526,13 @@ function showResearch(button){
   // Only the glove opens the actual experiment. Other topics enlarge their animation.
   const video = visual.querySelector('video');
   if (demo && video.currentTime) video.currentTime=0;
-  if (video && (demo ? motion.matches : animating)) {
+  if (video && animating) {
     video.muted = true;
     video.play().catch(() => {}); // Native controls remain available if playback is blocked.
   }
 }
 $$('[data-topic]').forEach(b=>b.onclick=()=>showResearch(b));
+$('#watch-glove')?.addEventListener('click',()=>showResearch(gloveButton));
 $$('.figure').forEach(b=>{
   b.onclick=()=>{
     const img = b.querySelector('img');

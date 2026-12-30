@@ -95,6 +95,17 @@ def test_research_experience_lists_only_two_groups():
     assert "BJTagent" not in section
 
 
+def test_research_experience_retains_bilingual_project_details():
+    html = read_homepage()
+    section = html.split('id="research-experience"', 1)[1].split("</section>", 1)[0]
+    _, sustech, sysu = section.split("<article>")
+    assert "GPU" in sustech and "Prof. Jingwen Ma" in sustech
+    for text in ("Prof. Qingming Chen", "省级大创项目负责人", "项目获评“优秀”",
+                 "Project Lead", "“Excellent”", "FOSGlove", 'id="watch-glove"'):
+        assert text in sysu
+    assert html.count('src="assets/preview/fosglove.mp4"') == 1
+
+
 def test_honors_list_scholarships_and_competitions_individually():
     html = read_homepage()
     section = html.split('id="honors"', 1)[1].split("</section>", 1)[0]
