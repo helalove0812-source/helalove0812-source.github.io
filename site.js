@@ -183,7 +183,6 @@ const reader = $('#reader');
 const body = $('#dialog-body');
 const animationToggle = $('#animations');
 const previews = $$('.topic .art[data-preview]');
-const inView = new Set();
 const gloveButton = $('[data-topic="sensing"]');
 const gloveCard = gloveButton.closest('article');
 let gloveDemo;
@@ -194,7 +193,7 @@ function getDemo() {
 }
 const allowPreviews = () => motion.matches && !navigator.connection?.saveData;
 let animating = allowPreviews();
-let previewsReady = false;
+let activeArt = null;
 let enlargedArt = null;
 
 // Only the light field follows the pointer. No frame loop runs while idle.
@@ -222,7 +221,7 @@ heroArea.addEventListener('pointerleave',resetField);
 function labelAnimations() {
   if (!animationToggle) return;
   root.classList.toggle('paused-motion',!animating);
-  const label = animating ? translate('Pause animations','暂停动画') : translate('Play animations','播放动画');
+  const label = animating ? translate('Disable animations','关闭动效') : translate('Enable animations','开启动效');
   animationToggle.classList.toggle('paused',!animating);
   animationToggle.setAttribute('aria-label',label);
   animationToggle.querySelector('span').textContent=label;
@@ -235,91 +234,68 @@ function makePreview(art) {
   clip.preload='none';
   clip.poster=art.querySelector('img').src;
   clip.setAttribute('aria-hidden','true');
-  clip.addEventListener('playing',()=>clip.classList.add('ready'),{once:true});
+  clip.addEventListener('playing',()=>{
+    if (activeArt===art && !clip.paused && art.contains(clip)) clip.classList.add('ready');
+  });
   clip.src=art.dataset.preview;
   return clip;
 }
-// Keep the still in place until decoding succeeds. Offscreen cards never start a download.
-function syncPreviews() {
-  const active=previewsReady && animating && !reader.open && !document.hidden;
-  for (const art of previews) {
-    let clip=art.querySelector('video');
-    if (!active || !inView.has(art)) {
+// The button covers the whole card. Only its current pointer or keyboard target plays.
+function setPreview(art) {
+  activeArt=animating && !reader.open && !document.hidden ? art : null;
+  for (const item of previews) {
+    let clip=item.querySelector('video');
+    if (item!==activeArt) {
       clip?.pause();
+      clip?.classList.remove('ready');
       continue;
     }
+    // Focus can return before the dialog's close event hands the player back.
+    if (item===enlargedArt) continue;
     if (!clip) {
-      clip=makePreview(art);
-      art.querySelector('img').after(clip);
+      clip=makePreview(item);
+      item.querySelector('img').after(clip);
     }
-    if (clip.paused) clip.play().catch(()=>{}); // Static fallback on playback restrictions.
+    if (clip.paused) {
+      if (clip.currentTime) clip.currentTime=0;
+      clip.play().catch(()=>{}); // Keep the still visible if playback is blocked.
+    }
   }
 }
-if (animationToggle && 'IntersectionObserver' in window) {
-  animationToggle.hidden=false;
-  // Defer decorative traffic until the portrait is ready. A click always bypasses this gate.
-  const startPreviews=()=>{
-    if (previewsReady) return;
-    previewsReady=true;
-    syncPreviews();
-  };
-  const portrait=$('.portrait img');
-  if (!portrait.complete) {
-    portrait.addEventListener('load',startPreviews,{once:true});
-    portrait.addEventListener('error',startPreviews,{once:true});
-    setTimeout(startPreviews,1500);
-  } else requestAnimationFrame(startPreviews);
-  // A navigation jump can briefly pass all three cards. Only start a new
-  // download if the card stays in view. Buffered players resume immediately.
-  const pendingClips=new Map();
-  const threshold=.35;
+for (const art of previews) {
+  const card=art.closest('.topic');
+  const leave=()=>{ if (activeArt===art) setPreview(null); };
+  card.addEventListener('pointerenter',event=>{
+    if (event.pointerType==='mouse' || event.pointerType==='pen') setPreview(art);
+  });
+  card.addEventListener('pointerleave',leave);
+  card.addEventListener('pointercancel',leave);
+  card.addEventListener('focusin',event=>{
+    if (event.target.matches(':focus-visible')) setPreview(art);
+  });
+  card.addEventListener('focusout',leave);
+}
+// A focused card can scroll off screen without losing focus.
+if ('IntersectionObserver' in window) {
   const observer=new IntersectionObserver(entries=>{
-    for (const {target:art,intersectionRatio} of entries) {
-      clearTimeout(pendingClips.get(art));
-      pendingClips.delete(art);
-      if (intersectionRatio<threshold) {
-        inView.delete(art);
-      } else if (art.querySelector('video')) {
-        inView.add(art);
-      } else {
-        pendingClips.set(art,setTimeout(()=>{
-          pendingClips.delete(art);
-          inView.add(art);
-          if (gloveCard.contains(art) && !navigator.connection?.saveData) getDemo();
-          syncPreviews();
-        },180));
-      }
-    }
-    syncPreviews();
-  },{threshold});
+    if (entries.some(entry=>entry.target===activeArt && !entry.isIntersecting)) setPreview(null);
+  });
   previews.forEach(art=>observer.observe(art));
+}
+document.addEventListener('visibilitychange',()=>{ if (document.hidden) setPreview(null); });
+if (animationToggle) {
+  animationToggle.hidden=false;
   const setAnimating=enabled=>{
     animating=enabled;
-    if (!enabled) resetField();
+    if (!enabled) {
+      resetField();
+      setPreview(null);
+    }
     labelAnimations();
-    syncPreviews();
   };
   animationToggle.onclick=()=>setAnimating(!animating);
   motion.addEventListener('change',()=>setAnimating(allowPreviews()));
-  document.addEventListener('visibilitychange',syncPreviews);
 }
-
-// Reuse one native player. Warm the experiment only on deliberate interest.
-let warmTimer;
-function warmDemo() {
-  const connection=navigator.connection;
-  if (!animating || connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType) ||
-      !inView.has(gloveCard.querySelector('.art')) || document.hidden || reader.open) return;
-  const video=getDemo().querySelector('video');
-  if (video.preload==='auto') return;
-  video.preload='auto';
-  if (video.networkState===HTMLMediaElement.NETWORK_EMPTY) video.load();
-}
-gloveCard.addEventListener('pointerenter',e=>{
-  if (e.pointerType==='mouse') warmTimer=setTimeout(warmDemo,380);
-});
-gloveCard.addEventListener('pointerleave',()=>clearTimeout(warmTimer));
-gloveCard.addEventListener('focusin',warmDemo);
 
 const languageItems = $$('[data-zh]').map(el=>[el,el.textContent]);
 const labels = $$('[data-label]').map(el=>[el,el.getAttribute('aria-label')]);
@@ -364,7 +340,7 @@ function showReader(title,media=false) {
   $('#dialog-title').textContent = title;
   reader.classList.toggle('media',media);
   if(!reader.open) reader.showModal();
-  syncPreviews();
+  setPreview(null);
   reader.scrollTop=0;
   $('.dismiss').focus({preventScroll:true});
 }
@@ -382,7 +358,7 @@ reader.addEventListener('close', () => {
     still.after(clip);
     enlargedArt=null;
   }
-  syncPreviews();
+  setPreview(activeArt);
 });
 // Keep the content through the exit fade. Each opener replaces it before showModal().
 reader.addEventListener('click',e=>{

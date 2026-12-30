@@ -46,6 +46,16 @@ def test_homepage_includes_yikang_peng_content():
         assert text in html
 
 
+def test_bilingual_bio_mentions_upcoming_physics_degree():
+    html = read_homepage()
+    en = html.split('class="bio en">', 1)[1].split("</p>", 1)[0]
+    zh = html.split('class="bio zh">', 1)[1].split("</p>", 1)[0]
+    assert "September 2027" in en and "MSc in Physics" in en
+    assert "2027 年 9 月" in zh and "物理学硕士" in zh
+    assert 'href="#education">The Chinese University of Hong Kong</a>' in en
+    assert 'href="#education">香港中文大学</a>' in zh
+
+
 def test_profile_links_and_cv():
     html = read_homepage()
     assert 'href="https://github.com/helalove0812-source"' in html
@@ -100,6 +110,10 @@ def test_research_experience_retains_bilingual_project_details():
     section = html.split('id="research-experience"', 1)[1].split("</section>", 1)[0]
     _, sustech, sysu = section.split("<article>")
     assert "GPU" in sustech and "Prof. Jingwen Ma" in sustech
+    affiliation = sustech.split('class="affiliation">', 1)[1].split("</div>", 1)[0]
+    assert "Southern University of Science and Technology" in affiliation
+    assert 'href="https://www.jwma-lab.com/"' in affiliation
+    assert "MacroPhotonic Lab" in affiliation and "宏观光子实验室" in affiliation
     for text in ("Prof. Qingming Chen", "省级大创项目负责人", "项目获评“优秀”",
                  "Project Lead", "“Excellent”", "FOSGlove", 'id="watch-glove"'):
         assert text in sysu
