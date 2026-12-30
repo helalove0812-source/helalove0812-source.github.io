@@ -181,7 +181,6 @@ compactNav.addEventListener('change',()=>setMenu(false));
 
 const reader = $('#reader');
 const body = $('#dialog-body');
-const animationToggle = $('#animations');
 const previews = $$('.topic .art[data-preview]');
 const gloveButton = $('[data-topic="sensing"]');
 const gloveCard = gloveButton.closest('article');
@@ -191,8 +190,7 @@ function getDemo() {
   if (!gloveDemo) gloveDemo=document.importNode(gloveCard.querySelector('template').content.firstElementChild,true);
   return gloveDemo;
 }
-const allowPreviews = () => motion.matches && !navigator.connection?.saveData;
-let animating = allowPreviews();
+let animating;
 let activeArt = null;
 let enlargedArt = null;
 
@@ -236,14 +234,6 @@ function trackField(target,event) {
 heroArea.addEventListener('pointermove',event=>trackField(waves,event),{passive:true});
 heroArea.addEventListener('pointerleave',()=>{ if (fieldTarget===waves) resetField(); });
 
-function labelAnimations() {
-  if (!animationToggle) return;
-  root.classList.toggle('paused-motion',!animating);
-  const label = animating ? translate('Disable animations','关闭动效') : translate('Enable animations','开启动效');
-  animationToggle.classList.toggle('paused',!animating);
-  animationToggle.setAttribute('aria-label',label);
-  animationToggle.querySelector('span').textContent=label;
-}
 function makePreview(art) {
   const clip=document.createElement('video');
   clip.muted=true;
@@ -306,16 +296,14 @@ if ('IntersectionObserver' in window) {
   previews.forEach(art=>observer.observe(art));
 }
 document.addEventListener('visibilitychange',()=>{ if (document.hidden) setPreview(null); });
-if (animationToggle) {
-  animationToggle.hidden=false;
-  const setAnimating=enabled=>{
-    animating=enabled;
-    if (!enabled) setPreview(null);
-    labelAnimations();
-  };
-  animationToggle.onclick=()=>setAnimating(!animating);
-  motion.addEventListener('change',()=>setAnimating(allowPreviews()));
+function syncMotionPreference() {
+  animating=motion.matches && !navigator.connection?.saveData;
+  root.classList.toggle('paused-motion',!animating);
+  if (!animating) setPreview(null);
 }
+syncMotionPreference();
+motion.addEventListener('change',syncMotionPreference);
+navigator.connection?.addEventListener?.('change',syncMotionPreference);
 
 const languageItems = $$('[data-zh]').map(el=>[el,el.textContent]);
 const labels = $$('[data-label]').map(el=>[el,el.getAttribute('aria-label')]);
@@ -324,7 +312,6 @@ function updateLanguage(){
   languageItems.forEach(([el,en])=> el.textContent = translate(en,el.dataset.zh));
   labels.forEach(([el,en])=> el.setAttribute('aria-label', translate(en,el.dataset.label)));
   alternatives.forEach(([el,en])=> el.alt=translate(en,el.dataset.alt));
-  labelAnimations();
   document.title=translate('Yikang Peng 彭怡康 | Photonics Research','彭怡康 Yikang Peng | 学术主页');
   highlight();
   alignMarker();
